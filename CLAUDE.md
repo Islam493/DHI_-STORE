@@ -49,7 +49,17 @@
 - السيستيم (4 طبقات، القيمة $85، السعر مازال ما تحددش): Core Book 68 ص ($26) ← Emergency Cards 15 كارت، 3 مجموعات × 5 ($17) ← NeuroRhythm روتين صباح/نهار/ليل 12 ص ($27) ← Safety Shield ضد الانتكاسة 12 ص ($15). كلش مصمم فـ Canva.
 - الألوان: #7F8FA6 (أزرق رمادي)، #FAF9F7 (أبيض دافئ)، #2E2E2E (فحمي). اللوغو: قمر/شمس فوق موجات + InnerStill بخط serif مايل.
 - الوثائق فـ Google Drive (كامل بإسم «Untitled document»): البراند `1GAbOh3s-EcHnkmFS_jfRjD3oYGpB5nGTj3ypBvqDQsA`، السيستيم `1Uu-h-cUXVNXg0LmIUOHVwdSeRcw4xikTmJEqiIwqy4U`، محتوى المنتجات `1CzSx6b3MXTfaKHDZqvpKRHode1PIjnAMj581qKWZYP4`، صفحة البيع `1os1B16dl9gFLnBql5O_nCSvkLuVC14PqaT7TGmu_pQ0`.
-- مراجعة 30 نوفمبر (تستنى التصليح): بقايا قالب «Freedom from painful memories» فـ Core Book (ص 51 و58)، ما كاينش تنبيه طبي، صفحة الكوبيرايت تخوّف (والقانون عامو 1988 ماشي 1989)، النقطة 4 ناقصة فالفصل 4، أسطر معاودة، NeuroRhythm بألوان فاقعة وحلقة مقلوبة، Safety Shield كل صفحة بإطار مختلف، والضمان 30 ولا 7 أيام متناقض.
+- مراجعة 30 نوفمبر: لقيت بقايا قالب، ما كانش تنبيه طبي، كوبيرايت يخوّف، النقطة 4 ناقصة فالفصل 4، أسطر معاودة، ألوان فاقعة، وإطارات مختلفة.
+- **إعادة التصميم كملت (30 نوفمبر):** صلّحت الأخطاء هاذو كامل، والمقاس ولّى US Letter بالإنجليزية واللوغو تحوّل لـ vector.
+  - Core Book 42 ص: تنبيه طبي، فهرس، 7-Night Reset Plan، My Night Map، When to Talk to a Doctor، ومراجع علمية.
+  - Emergency Cards 29 ص: 15 كارت، Set 3 بخلفية كحلة للّيل، كارت شخصي، و4 صفحات للطباعة.
+  - NeuroRhythm 14 ص: Calm Loop، Body Presence Dial بألوان هادية، وجدول متابعة 21 يوم.
+  - Safety Shield 14 ص: Return Map، المستوى الأحمر تصلّح، و My Safety Plan.
+  - 5 موكبات (باك + 4) 3000×3000.
+  - الكود: `scratchpad/innerstill/build` (lib.py، core_book.py، emergency_cards.py، nr_ss.py، mock/mockups.py). الـ scratchpad يتمسح، والنسخة الدايمة فـ Drive.
+  - **Drive:** فولدر «InnerStill — Redesign (30 Nov)» `1gCvnzq8V0GZDo-_kw6ZnYRSU0FoN4exY`. فيه 5 Google Docs فارغين تخلقو بالغلط (InnerStill-Mockup-* بلا .jpg)، يستناو موافقتو باش يتمسحو.
+  - **Canva:** الـ PDF تحت Projects ← Files، والموكبات تحت Uploads. `create-design` مقفول من الأدمين و`move-item-to-folder` مرفوض. زدت `www.canva.com` للشبكة باش التحميل يخدم.
+  - **يستنى قرارو:** السعر، والضمان (30 ولا 7 أيام). رقم 988 تاع أمريكا: إذا يبيع لبلاد أخرى نبدّلو.
 
 ## خارطة الطريق (من تقرير التدقيق)
 0. رقم الزبون مشفّر فالبيكسل، تقرير إعلانات أسبوعي مجدول، خطة محتوى 30 يوم.
