@@ -181,6 +181,16 @@
         "/ads/solar-4g-camera/4s.mp4"
       ],
       "photo": "/ads/solar-4g-camera/photo-s.webp"
+    },
+    "mini-doorbell-camera": {
+      "images": [
+        "/ads/mini-doorbell-camera/1s.webp",
+        "/ads/mini-doorbell-camera/2s.webp",
+        "/ads/mini-doorbell-camera/3s.webp",
+        "/ads/mini-doorbell-camera/4s.webp"
+      ],
+      "videos": [],
+      "photo": "/ads/mini-doorbell-camera/photo-s.webp"
     }
   }
 }
