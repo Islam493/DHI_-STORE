@@ -6,6 +6,14 @@ import { api } from "@/components/admin/api";
 import { confirmAction } from "@/components/admin/ui";
 import { categories } from "@/lib/categories";
 import type { Landing, Offer, Product, Variant } from "@/lib/catalog";
+import presetList from "@/data/product-presets.json";
+
+// محتوى جاهز لمنتجات جداد (الاسم، السعر المقترح، صفحة الهبوط كاملة): يعمّر الخانات برك، والحفظ يبقى بيدّ صاحب المتجر
+type Preset = {
+  key: string; label: string; note?: string;
+  product: { name: string; slug: string; tagline: string; category: string; active: boolean; price: number; cost?: number; offers?: Offer[]; freeShipping?: boolean; description: string[]; landing: Landing };
+};
+const presets = presetList as Preset[];
 
 type Form = {
   name: string; slug: string; tagline: string; category: string; active: boolean;
@@ -107,6 +115,20 @@ export default function EditProduct({ params }: { params: Promise<{ id: string }
     if (fileRef.current) fileRef.current.value = "";
   }
 
+  async function applyPreset(p: Preset) {
+    if (!f) return;
+    if ((f.name.trim() || f.l_headline.trim()) && !(await confirmAction(`نعمّرو الخانات بـ «${p.label}»؟ الكتابة اللي كاينة تتبدّل (الصور يبقاو).`, false))) return;
+    const q = p.product;
+    setF({
+      ...f,
+      name: q.name, slug: isNew || !f.slug ? q.slug : f.slug, tagline: q.tagline, category: q.category, active: q.active,
+      price: String(q.price), compareAtPrice: "", description: q.description.join("\n"),
+      offers: (q.offers || []).map((o) => ({ qty: String(o.qty), price: String(o.price) })),
+      freeShipping: !!q.freeShipping, cost: q.cost != null ? String(q.cost) : f.cost,
+      ...landingToForm(q.landing, q.category),
+    });
+  }
+
   const moveFirst = (i: number) => set("images", [f.images[i], ...f.images.filter((_, k) => k !== i)]);
   const removeImg = (i: number) => set("images", f.images.filter((_, k) => k !== i));
 
@@ -140,6 +162,20 @@ export default function EditProduct({ params }: { params: Promise<{ id: string }
         <Link href="/admin/products" className="rounded-xl bg-white px-3 py-2 font-bold ring-1 ring-line">→</Link>
         <h1 className="text-xl font-extrabold text-navy">{isNew ? "➕ منتج جديد" : "✏️ تعديل المنتج"}</h1>
       </div>
+
+      {presets.length > 0 && (
+        <section className="space-y-2 rounded-2xl bg-soft p-4 ring-1 ring-line">
+          <p className="text-sm font-extrabold text-navy">📦 محتوى جاهز</p>
+          <p className="text-xs text-muted">يعمّر الاسم والسعر المقترح وصفحة الهبوط كاملة. ما يتحفظ والو حتى تراجع وتزيد الصور وتضغط «حفظ».</p>
+          <div className="flex flex-wrap gap-2">
+            {presets.map((p) => (
+              <button key={p.key} type="button" onClick={() => applyPreset(p)} className="rounded-xl bg-white px-3 py-2 text-right text-sm font-bold text-navy ring-1 ring-line hover:ring-brand">
+                {p.label}{p.note && <span className="block text-xs font-normal text-muted">{p.note}</span>}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="space-y-4 rounded-2xl bg-white p-4 ring-1 ring-line">
         <div><label className={label}>اسم المنتج *</label><input className={input} value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="مثال: كاميرا WiFi بعدستين 360°" /></div>
