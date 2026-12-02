@@ -1,9 +1,21 @@
 # DHI Voice
 
-- `studio.sh`: ينقّي أي vocal (واتساب ولا تيليفون) ويخليه «استوديو» للإعلانات.
-- ElevenLabs (لما يكون المفتاح فالبيئة: Network secret على `api.elevenlabs.io`، الهيدر `xi-api-key`):
-  1. `GET /v1/user/subscription` ← الخطة (المجانية ما تسمحش بالإعلانات).
-  2. صوت: من المكتبة (`GET /v1/shared-voices?language=ar`) ولا صوت صاحب المتجر (Instant Voice Clone) **غير بموافقتو**.
-  3. التوليد: `POST /v1/text-to-speech/{voice_id}/with-timestamps` (التوقيت يخدم للكتابة كلمة بكلمة فـ DHI Motion).
-  4. التأكد: نعاودو نسمعو الصوت بـ Whisper ونقارنو مع النص؛ أي كلمة غالطة نكتبوها كيما تتنطق (تشكيل خفيف) ونعاودو.
-  5. `studio.sh` ← DHI Motion.
+- `studio.sh in out.wav`: ينقّي أي vocal (واتساب ولا تيليفون) ويخليه «استوديو» للإعلانات.
+- `norm.sh in.wav out.wav`: يسوّي العلو لـ -14 LUFS (تيك توك/ريلز) بلا ما يكسّر الصوت.
+
+## ElevenLabs (بالموصّل «ElevenLabs» تاع claude.ai)
+
+الأدوات `mcp__ElevenLabs__creative_*`. التحميل تاع الملفات يحتاج `elevenlabsusercontent.com` فالشبكة تاع البيئة (مزاد فـ Default).
+
+1. `account_get_usage` ← الخطة. **المجانية ماهيش للإعلانات** (الرخصة التجارية من Starter): كل ما يخرج للإشهار يتولّد بعد الترقية.
+2. الصوت (من `creative_list_voices`، `languages: ["ar"]`، بحث `algerian`):
+   - **Ayyoub Mahamdi** `JvNKdNXWUbl2cNBNljB9`: جزائري، حماسي، للإشهار ← هو اللي اخترنا.
+   - البدائل: Khaled `o45XAbRbr5ELmcWDkzAH` (هادي، عينتو بالدارجة)، Ilyas `tBRg3CVXzLEo4QScAJVD`، Achraf `NVRXBDmA6I8ZAldiUWuB`.
+   - صوت صاحب المتجر (clone) **غير بموافقتو**.
+3. النص (`eleven_v4`):
+   - دارجة بالحروف العربية، شدّة وين يلزم («يعيّطلي»).
+   - الأسعار والأرقام بالحروف: «خمسة آلاف وتسعمية دينار»، «ثمنية وخمسين ولاية» (فالشاشة نكتبوها أرقام).
+   - `[excited]` / `[curious]` / `[warmly]` قبل الجملة، و`[pause]` بين الجمل باش نقطّعو فالسكات.
+   - `estimate_only` قبل، ومن بعد `creative_generate_speech` (2 takes) ← `creative_get_flow_run_status` (فيه توقيت كل كلمة).
+4. التأكد: Whisper (`$W/asr/listen.py … large-v3-turbo … ar`) على كل take؛ نختارو أحسن جملة من كل take ونقطعو فوسط السكات (`silencedetect`).
+5. `norm.sh` ← DHI Motion (`words.json` من توقيت ElevenLabs، والسطور هوما النص اللي يبان).
