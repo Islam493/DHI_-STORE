@@ -98,7 +98,9 @@ def circle(d):
 def word_times(lines, whisper):
     """Each line: (start, end, text). Text marks keywords with *...*. Returns per-line list of (word, start, keyword)."""
     out = []
-    for ls, le, text in lines:
+    for line in lines:
+        ls, le, text = line[0], line[1], line[2]
+        ly = line[3] if len(line) > 3 else None
         words, kw = [], False
         for raw in text.split():
             start_kw = raw.startswith("*")
@@ -118,7 +120,7 @@ def word_times(lines, whisper):
             for w in words:
                 w[1] = ls + (le - ls) * acc / total
                 acc += len(w[0]) + 1
-        out.append((ls, le, words))
+        out.append((ls, le, words, ly))
     return out
 
 
@@ -131,11 +133,13 @@ def build_ass(cfg, M):
     boxh = fs * 0.92 + pady
     whisper = json.load(open(cfg["words"])) if cfg.get("words") else []
     lines = word_times(cfg["lines"], whisper)
-    M.prime([w[0] for _, _, ws in lines for w in ws])
+    M.prime([w[0] for _, _, ws, _ in lines for w in ws])
     ev = []
     pop = r"\fscx60\fscy60\t(0,110,\fscx114\fscy114)\t(110,210,\fscx100\fscy100)"
     word_style = rf"\bord6\shad4\3c{col(NAVY)}\4c{col(NAVY, 0x70)}"
-    for li, (ls, le, words) in enumerate(lines):
+    y0 = y
+    for li, (ls, le, words, ly) in enumerate(lines):
+        y = ly if ly is not None else y0
         next_line = lines[li + 1][0] if li + 1 < len(lines) else le + 1
         # chunk words so a chunk fits on one row
         chunks, cur, curw = [], [], 0
@@ -297,6 +301,15 @@ def render(cfg):
         fg.append(f"[{last}][pc{k}]overlay=x={pp.get('x', 40)}:y={pp.get('y', 420)}:eof_action=pass[v{k}]")
         last = f"v{k}"
 
+    logo = cfg.get("logo")
+    if logo:
+        inputs += ["-loop", "1", "-framerate", str(FPS), "-i", logo["image"]]
+        li = 1 + len(pops)
+        sz = logo.get("size", 120)
+        fg.append(f"[{li}:v]scale={sz}:{sz},format=rgba,colorchannelmixer=aa={logo.get('opacity', 0.92)}[lg]")
+        fg.append(f"[{last}][lg]overlay=x={logo.get('x', 40)}:y={logo.get('y', 150)}:shortest=1[vl]")
+        last = "vl"
+
     fontsdir = cfg["fontsdir"]
     fg.append(f"[{last}]ass={ass}:fontsdir={fontsdir}:shaping=complex,"
               f"drawbox=x=0:y=0:w='iw*t/{dur:.3f}':h=12:color=0x{BLUE}@1:t=fill,format=yuv420p[v]")
@@ -307,7 +320,7 @@ def render(cfg):
     if cfg.get("price"):
         marks.append((cfg["price"]["start"], pop_wav))
     marks = [(t - t0, f) for t, f in marks if t0 <= t < t1]
-    base_idx = 1 + len(pops)
+    base_idx = 1 + len(pops) + (1 if logo else 0)
     alabels = ["[0:a]aformat=channel_layouts=stereo:sample_rates=48000[a0]"]
     mix = ["[a0]"]
     for j, (t, f) in enumerate(marks):
