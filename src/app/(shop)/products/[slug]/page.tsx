@@ -13,8 +13,10 @@ import RecentlyViewed from "@/components/RecentlyViewed";
 import Faq from "@/components/Faq";
 import ContactBlock from "@/components/ContactBlock";
 import MotionShowcase from "@/components/MotionShowcase";
+import ProductGuide from "@/components/ProductGuide";
 import Reveal from "@/components/Reveal";
 import { motionPhoto, spinFor, videoFor } from "@/lib/design-packs";
+import { getGuide } from "@/lib/guides";
 import { discountPercent, getCategory, getProduct, getProducts, isLow, isOut, type Product } from "@/lib/catalog";
 import { formatPrice, store } from "@/lib/config";
 import { getSettings, getWilayas } from "@/lib/settings";
@@ -62,6 +64,8 @@ export default async function ProductPage({ params }: Props) {
   const storeReviews = allReviews.filter((r) => !r.product_id);
   const faqs = [...(L?.faqs || []), ...settings.content.faqs];
   const cmp = comparison(p, all);
+  // دليل الاستعمال (فيديو + الربط + الباتري…) للمنتجات اللي عندهم واحد
+  const guide = getGuide(p.slug);
 
   const jsonLd = [
     {
@@ -111,6 +115,11 @@ export default async function ProductPage({ params }: Props) {
                 {L.benefits.slice(0, 4).map((b) => <li key={b.title} className="flex items-center gap-2 rounded-xl bg-soft px-3 py-2 text-sm font-bold text-navy"><span>{b.icon}</span>{b.title}</li>)}
               </ul>
             ) : null}
+            {guide?.video && (
+              <a href="#how-to" className="mt-3 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-extrabold text-white transition hover:bg-navy-2">
+                <span className="grid size-6 place-items-center rounded-full bg-white/15 text-xs">▶</span> شوف كيفاش يخدم ويتركّب (فيديو)
+              </a>
+            )}
             {isLow(p) && <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800">⚠️ باقي {p.stock} برك فالمخزون</p>}
             <div className="my-6">
               {isOut(p) ? (
@@ -174,6 +183,9 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </section>
       ) : null}
+
+      {/* 4ب. دليل الاستعمال: الفيديو، كيفاش يخدم، الربط، الباتري، الكرطونة */}
+      {guide && <ProductGuide g={guide} name={p.name} specs={L?.specs} price={isOut(p) ? undefined : formatPrice(p.price)} />}
 
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
         {/* 5. الصور */}
