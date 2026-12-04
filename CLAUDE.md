@@ -60,6 +60,12 @@
   - **Drive:** فولدر «InnerStill — Redesign (30 Nov)» `1gCvnzq8V0GZDo-_kw6ZnYRSU0FoN4exY`. فيه 5 Google Docs فارغين تخلقو بالغلط (InnerStill-Mockup-* بلا .jpg)، يستناو موافقتو باش يتمسحو.
   - **Canva:** الـ PDF تحت Projects ← Files، والموكبات تحت Uploads. `create-design` مقفول من الأدمين و`move-item-to-folder` مرفوض. زدت `www.canva.com` للشبكة باش التحميل يخدم.
   - **صور ليستينغ كيما Etsy (1 ديسمبر):** 6 صور 2700×2025 (الباك، كل منتج، «What's inside»). فيهم عنوان كبير، شارة الصفحات (99/42/15/14)، صفحات من الداخل، وشريط «Instant download». الكود فـ `mock/etsy.py`. راهم فـ Drive وفـ Canva Uploads.
+  - **صور Etsy v2 (4 ديسمبر، بصور حقيقية):** طلب 9 صور 2700×2025 + فيديو flip-through (13.7 ث).
+    - الطريقة: ElevenLabs (gpt-image-2.5) صنع صور linen فيها كوفرات وشاشات خضر (chroma)، ومن بعد OpenCV حط الصفحات الحقيقية بالزاوية والضو.
+    - الكود: `scratchpad/innerstill/build/photo` (composite.py، compose_scenes.py، etsy2.py).
+    - ElevenLabs free: **3 صور فالنهار برك**، والـ flow `Nem0yVDrTXn4XeOigHFt`.
+    - الصور فـ Canva Uploads مع 6 صور بلا كتابة. Canva رفض الـ MP4.
+    - Drive: فولدر «InnerStill — Etsy Listing v2 (4 Dec)» `15k2dGaYgoTw6n-bdwK8jUguINSSSaiOt` فيه 9 صور + الفيديو. الـ zip تاع الصور بلا كتابة ما دخلش (فوق 10MB).
   - **المنافسين (30 نوفمبر - 1 ديسمبر):** Etsy بين $1.35 و$27 (الرابحين $4–12، تخفيضات وهمية 40–70%، و19.7K/4.7K رأي). البرامج الرقمية $25–47، والكورسات $199–600. حتى workbook تاع «nervous system» ما يستهدف الأرق بالضبط، وهذي هي الفرصة. اقتراح السعر: الباك $27 (من بعد $37)، وكل منتج وحدو (17+9+12+9=$47). صفحة البيع لازم تبدّل «$85» لـ $47. Etsy ما يقبلش الجزاير.
   - **الضمان: 7 أيام** (قرارو، 30 نوفمبر). تبدّل فصفحة البيع (2 بلايص) ووثيقة البراند (4 بلايص). **مازال يستنى قرارو:** السعر، وكيفاش يقبض الدراهم من الجزاير (Stripe/PayPal). رقم 988 تاع أمريكا: إذا يبيع لبلاد أخرى نبدّلو.
 
