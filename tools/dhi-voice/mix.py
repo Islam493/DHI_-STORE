@@ -10,7 +10,9 @@ mix.json:
       "delay": 0.55,            # where the voice starts in the video (s)
       "total": 33.2,            # video length (s)
       "duck_db": 15,            # how far the effects go down while a word is spoken
-      "sfx": [[0.40, "sfx/dingdong.wav", 0], [2.88, "sfx/ring.wav", 6]]    # [time s, file, gain dB]
+      "sfx": [[0.40, "sfx/dingdong.wav", 0], [2.88, "sfx/ring.wav", 6]],   # [time s, file, gain dB]
+      "bed": [[0, "pad_dark.wav", -6]],     # optional soft music bed, same format
+      "bed_duck_db": 8                      # the bed ducks less than the effects (no pumping)
     }
 
 Rules that worked (doorbell ads, Dec 2026): put the key effect in a pause of the voice (or 0.3-0.4 s before
@@ -88,7 +90,16 @@ def mix(cfg, out, base_dir='.'):
     depth = cfg.get('duck_db', 15)
     if depth:
         bus *= duck_gain(v.mean(axis=1), SR, depth)[:, None]
-    mixed = v + bus
+    # optional soft music bed (synth pads): ducks less than the effects so it does not pump
+    bed = np.zeros((n, 2), np.float32)
+    for t, f, gain in cfg.get('bed', []):
+        y = load_audio(path(f)) * 10 ** (gain / 20)
+        i = int(round(t * SR))
+        m = max(0, min(len(y), n - i))
+        bed[i:i + m] += y[:m]
+    if cfg.get('bed') and cfg.get('bed_duck_db', 8):
+        bed *= duck_gain(v.mean(axis=1), SR, cfg.get('bed_duck_db', 8))[:, None]
+    mixed = v + bus + bed
     peak = float(np.abs(mixed).max())
     if peak > 0.97:  # never clip
         mixed *= 0.97 / peak

@@ -192,11 +192,11 @@ def build_ass(cfg, M):
 
     # «مشهد تمثيلي»
     for s, e in cfg.get("ai_label", []):
-        ev.append(f"Dialogue: 7,{ts(s)},{ts(e)},Label,,0,0,0,,{{\\an4\\pos(40,1460)}}مشهد تمثيلي")
+        ev.append(f"Dialogue: 7,{ts(s)},{ts(e)},Label,,0,0,0,,{{\\an4\\pos(40,{cfg.get('ai_label_y', 1460)})}}مشهد تمثيلي")
 
     # price card
-    p = cfg.get("price")
-    if p:
+    prices = cfg.get("price") or []
+    for p in (prices if isinstance(prices, list) else [prices]):  # one card, or a list of cards
         s, e, py = p["start"], p["end"], p.get("y", 760)
         pw, ph = 860, 300
         cpop = r"\fscx70\fscy70\t(0,140,\fscx106\fscy106)\t(140,240,\fscx100\fscy100)\fad(120,200)"
@@ -317,8 +317,9 @@ def render(cfg):
     # audio: voice + soft sfx on chips/pops/price
     pop_wav, whoosh_wav = sfx(work)
     marks = [(c[0], whoosh_wav) for c in cfg.get("chips", [])] + [(p["start"], pop_wav) for p in pops]
-    if cfg.get("price"):
-        marks.append((cfg["price"]["start"], pop_wav))
+    prices = cfg.get("price") or []
+    for p in (prices if isinstance(prices, list) else [prices]):
+        marks.append((p["start"], pop_wav))
     marks = [(t - t0, f) for t, f in marks if t0 <= t < t1]
     base_idx = 1 + len(pops) + (1 if logo else 0)
     alabels = ["[0:a]aformat=channel_layouts=stereo:sample_rates=48000[a0]"]
