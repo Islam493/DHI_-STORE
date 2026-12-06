@@ -23,6 +23,7 @@ import numpy as np
 
 SR = 48000
 HOP = 0.01
+MAX_STRETCH, MIN_STRETCH = 1.10, 0.90  # beyond this a phrase borrows from the pauses instead
 
 
 def load(path, sr=SR):
@@ -190,20 +191,30 @@ def conform(old, new, model, warn=0.12):
             report.append({'phrase': k, 'ref': [rs, re_], 'skipped': True})
             continue
         seg = new[int(ns * SR):int(ne * SR)]
-        target = int(round((re_ - rs) * SR))
-        r = len(seg) / max(target, 1)
-        if abs(r - 1) > 0.22:  # too different to squeeze: keep a gentler stretch and centre it on the old phrase
-            target_c = int(round(len(seg) / (1.22 if r > 1 else 0.82)))
-            start = int(rs * SR) - (target_c - target) // 2
-            target = target_c
-        else:
-            start = int(round(rs * SR))
+        ref_n = int(round((re_ - rs) * SR))
+        target, start = ref_n, int(round(rs * SR))
+        r = len(seg) / max(ref_n, 1)
+        if r > MAX_STRETCH:
+            # the new phrase is slower: let it run into the pauses around it (mostly the one after, so the
+            # phrase still starts on its cut) before squeezing it harder than MAX_STRETCH
+            want = len(seg) / MAX_STRETCH - ref_n
+            after = (hi - re_) * 0.6 * SR if k + 1 < len(phrases) else max(0, len(out) - start - ref_n)
+            before = (rs - lo) * 0.4 * SR if k else 0
+            use_a = min(want, after)
+            use_b = min(want - use_a, before)
+            target = int(ref_n + use_a + use_b)
+            start -= int(use_b)
+            target = max(target, int(len(seg) / 1.25))  # never squeeze more than x1.25
+        elif r < MIN_STRETCH:  # faster take: slow it a little, the rest becomes pause
+            target = int(len(seg) / MIN_STRETCH)
         piece = fade(stretch(seg, target))
         start = max(0, start)
         end = min(len(out), start + len(piece))
         out[start:end] += piece[:end - start]
+        applied = len(seg) / max(target, 1)
         report.append({'phrase': k, 'ref': [round(rs, 3), round(re_, 3)], 'new': [round(ns, 3), round(ne, 3)],
-                       'stretch': round(r, 3), 'warn': abs(r - 1) > warn})
+                       'stretch': round(applied, 3), 'shift_ms': int((start / SR - rs) * 1000),
+                       'longer_ms': int((target - ref_n) / SR * 1000), 'warn': abs(applied - 1) > warn})
     return out, report, ref_w, pts
 
 
@@ -236,7 +247,8 @@ def main():
     save(a.out, out)
     for r in report:
         flag = '  <-- listen' if r.get('warn') else ''
-        print(f"phrase {r['phrase']:2d} ref {r['ref']} new {r.get('new')} stretch {r.get('stretch')}{flag}")
+        print(f"phrase {r['phrase']:2d} ref {r['ref']} new {r.get('new')} stretch {r.get('stretch')} "
+              f"start {r.get('shift_ms', 0):+d}ms longer {r.get('longer_ms', 0):+d}ms{flag}")
     res = {'phrases': report}
     if not a.no_check:
         res['check'] = check(model, old, out)
