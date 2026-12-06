@@ -30,6 +30,7 @@ export type Landing = {
   offers?: Offer[];
   freeShipping?: boolean; // توصيل مجاني لهاد المنتج
   hideReviews?: boolean; // قسم آراء الزبائن (فارغ = مخبي للهواتف، ظاهر للباقي)
+  rev?: number; // نسخة المحتوى الجاهز (landing.json). كي نزيدوها، الجديد يبان بلاصة القديم المحفوظ، وكي يحفظ صاحب المتجر من اللوحة تتحفظ معاه
 };
 const landings = landingSeed as Record<string, Landing>;
 export const emptyLanding = (): Landing => ({ headline: "", sub: "", problem: { title: "", points: [] }, benefits: [], uses: [], notes: [], faqs: [], specs: {} });
@@ -90,12 +91,17 @@ const fixName = (n: string) => RENAME[n.trim()] ?? n;
 
 const withReviewsFlag = (l: Landing | undefined, hide?: boolean) => (l && typeof hide === "boolean" ? { ...l, hideReviews: hide } : l);
 
+// المحتوى المحفوظ فاللوحة له الأولوية، إلا إذا كان نسخة قديمة بلا قصة، ولا إذا المحتوى الجاهز تجدّد من بعدو (rev أكبر)
+const savedLandingWins = (l: Landing | null | undefined, slug: string): l is Landing => {
+  const seed = landings[slug];
+  return !!l?.headline && (!!l.story || !seed?.story) && (l.rev ?? 0) >= (seed?.rev ?? 0);
+};
+
 export const fromRow = (r: ProductRow): Product => ({
   id: r.id, slug: r.slug, name: fixName(r.name), tagline: r.tagline || "", category: fixCategory(r.category, r.name), active: r.active,
   price: r.price, compareAtPrice: r.compare_at_price, variants: r.variants || [], images: packImages(r.slug, r.images || []),
   description: (r.description || "").split("\n").map((l) => l.trim()).filter(Boolean), sort: r.sort,
-  // المحتوى المحفوظ فاللوحة له الأولوية، إلا إذا كان نسخة قديمة بلا قصة
-  landing: withReviewsFlag(r.landing && r.landing.headline && (r.landing.story || !landings[r.slug]?.story) ? r.landing : landings[r.slug], r.landing?.hideReviews),
+  landing: withReviewsFlag(savedLandingWins(r.landing, r.slug) ? r.landing : landings[r.slug], r.landing?.hideReviews),
   stock: typeof r.stock === "number" ? r.stock : null,
   lowStock: typeof r.low_stock === "number" ? r.low_stock : null,
   sku: r.sku || null,

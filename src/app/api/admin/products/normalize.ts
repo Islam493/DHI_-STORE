@@ -55,6 +55,7 @@ function cleanLanding(v: unknown): Landing | null {
   e.promise = t(l.promise, 160);
   if (typeof l.hideReviews === "boolean") e.hideReviews = l.hideReviews;
   if (l.freeShipping === true) e.freeShipping = true;
+  if (typeof l.rev === "number" && Number.isInteger(l.rev) && l.rev > 0) e.rev = Math.min(l.rev, 1000);
   e.sub = t(l.sub, 300);
   e.problem = { title: t(problem.title, 120), points: arr(problem.points, 6, 200) };
   e.benefits = (Array.isArray(l.benefits) ? l.benefits : []).map((x: Record<string, unknown>) => ({ icon: t(x?.icon, 8) || "✅", title: t(x?.title, 80), text: t(x?.text, 250) })).filter((x) => x.title).slice(0, 12);

@@ -24,6 +24,7 @@ type Form = {
   sku: string; cost: string; lowStock: string; featured: boolean; stock: number | null;
   l_reviews: boolean;
   l_headline: string; l_sub: string; l_story: string; l_promise: string; l_ptitle: string; l_points: string; l_benefits: string; l_uses: string; l_notes: string; l_faqs: string; l_specs: string;
+  l_rev: number; // نسخة المحتوى الجاهز اللي تعمّرت منها الخانات (تتحفظ معاها)
 };
 
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -36,6 +37,7 @@ function landingToForm(l?: Landing, category = "") {
     l_uses: (l?.uses || []).join("\n"), l_notes: (l?.notes || []).join("\n"),
     l_faqs: (l?.faqs || []).map((f) => `${f.q} | ${f.a}`).join("\n"),
     l_specs: Object.entries(l?.specs || {}).map(([k, v]) => `${k} | ${v}`).join("\n"),
+    l_rev: l?.rev ?? 0,
   };
 }
 function formToLanding(f: Form): Landing {
@@ -46,6 +48,7 @@ function formToLanding(f: Form): Landing {
     faqs: lines(f.l_faqs).map((l) => { const [q, ...a] = split(l); return { q, a: a.join(" | ") }; }).filter((x) => x.a),
     specs: Object.fromEntries(lines(f.l_specs).map((l) => { const [k, ...v] = split(l); return [k, v.join(" | ")]; }).filter(([, v]) => v)),
     hideReviews: !f.l_reviews,
+    ...(f.l_rev ? { rev: f.l_rev } : {}),
   };
 }
 
@@ -135,8 +138,8 @@ export default function EditProduct({ params }: { params: Promise<{ id: string }
   async function save() {
     setSaving(true); setErr("");
     if (!f) return;
-    const { l_reviews, l_headline, l_sub, l_story, l_promise, l_ptitle, l_points, l_benefits, l_uses, l_notes, l_faqs, l_specs, ...rest } = f;
-    void [l_reviews, l_headline, l_sub, l_story, l_promise, l_ptitle, l_points, l_benefits, l_uses, l_notes, l_faqs, l_specs];
+    const { l_reviews, l_headline, l_sub, l_story, l_promise, l_ptitle, l_points, l_benefits, l_uses, l_notes, l_faqs, l_specs, l_rev, ...rest } = f;
+    void [l_reviews, l_headline, l_sub, l_story, l_promise, l_ptitle, l_points, l_benefits, l_uses, l_notes, l_faqs, l_specs, l_rev];
     const { stock: _s, ...rest2 } = rest;
     void _s;
     const body = { ...rest2, price: Number(f.price), variants: f.variants.filter((v) => v.name.trim()), offers: f.offers.filter((o) => Number(o.qty) >= 1 && Number(o.price) > 0).map((o) => ({ qty: Number(o.qty), price: Number(o.price) })), landing: formToLanding(f) };
