@@ -16,6 +16,7 @@
 ## التقنية
 - Next.js 15 (App Router) + React 19 + Tailwind v4 + TypeScript. قاعدة البيانات Supabase (REST بمفتاح السيرفر، RLS). محلياً بلا Supabase: ملفات JSON فـ `data/local-db` (ما تتبعثش لـ git).
 - الاستضافة Vercel: كل push لـ `main` فـ `Islam493/DHI_-STORE` يخرج للموقع وحدو.
+- ⚠️ الريبو **public** (تأكدت 9 ديسمبر): أي واحد يقدر يقرا هاد المذكرة والكود. ما نحطوش فيه محتوى المنتجات المدفوعة (InnerStill) ولا أسرار. اقترحت يولّي private، ومازال يستنى قرارو.
 - الدومين: **https://www.dhielectronics.store** (Namecheap → Vercel: A @ 216.198.79.1، CNAME www). `dhielectronics.store` يحوّل لـ www. الرابط القديم `dhi-store-dhi11.vercel.app` مازال يخدم.
 - شوبيفاي **مسكّر**. الروابط القدام تاع شوبيفاي تحوّل وحدها (`src/middleware.ts` + `src/data/shopify-redirects.json`).
 - ملفات SQL فـ `supabase/` (phase3, abandoned, whatsapp…): صاحب المتجر ينفّذهم فـ Supabase ← SQL Editor.
@@ -95,7 +96,12 @@
       - نقاط ناقصة، وسطر «And I kept asking myself:» معاود.
       - الإطار الذهبي والنجوم والشرائط ما يمشيوش مع البراند، وفيه صفحات شبه فارغة.
       - المقاس A4 ← يولّي Letter.
-    - اقترحت نخلّيو عنوانو بلاصة «The 3 A.M. Reset». يستنى رأيو وقرارو على التصليح.
+    - **تعاود تصمّم (9 ديسمبر، طلبو: «ابدأ الإصلاح واحترق في الديزاين»):** 12 ص Letter بستايل المنتجات (Cormorant + Nunito، نفس اللوغو)، والرسمة تاعو بقات. العنوان تاعو بقى بلاصة «The 3 A.M. Reset».
+      - المحتوى: بصيغة «you» (سارة تنحّات)، night check فيه 5 أسئلة، رسمة alert/calm، صفحة كحلة «safety problem»، والـ effort trap.
+      - التمرين: الـ 2-Minute Reset مع رسم 4/6، والكارت الحقيقي 12/15 «Calm the Night Activation» كعيّنة.
+      - النهاية: «Small shifts count»، 3 خطوات مع أغلفة المنتجات الأربعة («Opening soon»)، وصفحة Important (تنبيه، متى تشوف طبيب، أرقام 6 بلدان، 4 مراجع).
+      - Drive (فولدر Redesign): الـ PDF `1_ohETE7Bk4NqeH6ofHGt9FUHiMOAS_bB`، وكود السيستيم كامل zip `1SFjk3y8oxT2GMQfS8lOjBOXLqPJBvT9I` (فيه `lead_magnet.py`).
+      - كي يتحل المتجر: `INNERSTILL_STORE_URL=<الرابط> python3 lead_magnet.py` ← يخرج زر «See the full system» بـ UTM بلاصة «Opening soon». الإيميل اللي فالكتيب innerstill.store@gmail.com، ومن بعد يتبدّل بإيميل بالدومين.
 
 ## خارطة الطريق (من تقرير التدقيق)
 0. رقم الزبون مشفّر فالبيكسل، تقرير إعلانات أسبوعي مجدول، خطة محتوى 30 يوم.
