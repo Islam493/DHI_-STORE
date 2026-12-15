@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../../.claude";
 
 @theme {
   --color-navy: #0b1f3a;

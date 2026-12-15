@@ -1,0 +1,866 @@
+{
+  "skills": {
+    "ab-testing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b3de0fe49cd06e8ae4e686623300dbba55c0accfb15b2a62eb10008656ea01d3",
+      "skillPath": "skills/ab-testing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ad-account-diagnostic": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "1734f760e994100dda007f8d8313da0fbcb067c25fba6bb8baf1475eca564978",
+      "skillPath": "skills/ad-account-diagnostic/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ad-creative": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "d5938e4e53e60fc935906faf8288ba17c455632efd1b4b8b95eb99fcee2a268b",
+      "skillPath": "skills/ad-creative/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ad-creative-fatigue": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "070140043fc1ddb250a71a4ecb40185f3faf391f4c0ddc3ad709983f8b3fea94",
+      "skillPath": "skills/ad-creative-fatigue/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ad-creative-test-plan": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "ee54da533a16f68da663045cb2fa8db18e2b85b0063c7b9a1df71e6e6486105b",
+      "skillPath": "skills/ad-creative-test-plan/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ad-hook-analyzer": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "fa057c0d7948bd4b83319f74712b743070e1252f9ca4f395a351c1b57ff04735",
+      "skillPath": "skills/ad-hook-analyzer/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ad-library-teardown": {
+      "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+      "computedHash": "11d4c77df86d5947d664551d5f84ad6fb8f8c474a24cabbecf067c18c6fcca57",
+      "skillPath": "skills/ad-library-teardown/SKILL.md",
+      "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "ad-swipe-file": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "2fdcfdede7f4012e347b64662e7899f91f78e0d5efc783b4b4d31e6ba3d73ff1",
+      "skillPath": "skills/ad-swipe-file/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ads": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "4d41380ebf67852ae8b8ab1be7dbd6c33516460c06f7309d6b6f18452c6d774a",
+      "skillPath": "skills/ads/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ads-competitor": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "78de3f7c5c9ad66bb11f7bdc8c334aed1793418e69f0552e0b9f04f945461cc6",
+      "skillPath": "plugins/paid-ads/skills/ads-competitor/SKILL.md",
+      "source": "agricidaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-dna": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "8de51d00b0da560e0c6f4b7f802c11ea06120f68844c66c9c26b5e525834a994",
+      "skillPath": "plugins/paid-ads/skills/ads-dna/SKILL.md",
+      "source": "agricidaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-meta": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "19665de23f76eef1c38e95ae4657947bf17183dd46096483273ae247bfa895b4",
+      "skillPath": "plugins/paid-ads/skills/ads-meta/SKILL.md",
+      "source": "agricidaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-research": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "f25676ec0426683fad22a5dbf20b3760c5ffbee57b9d336be96ea735d090546c",
+      "skillPath": "plugins/paid-ads/skills/ads-research/SKILL.md",
+      "source": "agricidaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-tiktok": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "1f69f7bf6c9b792d5e68571dead881859275118f06225a820d47034a07bffa3b",
+      "skillPath": "plugins/paid-ads/skills/ads-tiktok/SKILL.md",
+      "source": "agricidaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ai-ad-factory": {
+      "commit": "ba641ba8a8a077a4a8f20246838e6c3c5931b0c9",
+      "computedHash": "e371d5347b9941898ea8ef5d1b96e885f86f05fd611d522dd3db74e572abe09d",
+      "skillPath": "skills/ai-ad-factory/SKILL.md",
+      "source": "branded-dropshipping/skills",
+      "sourceType": "github"
+    },
+    "ai-seo": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b7cd56c59ce45f60744c43bba24650188f1a885e4098a029f9c9be4cc6f8beb7",
+      "skillPath": "skills/ai-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ai-ugc-factory": {
+      "commit": "ba641ba8a8a077a4a8f20246838e6c3c5931b0c9",
+      "computedHash": "e4d48335bb3aa0638df2510a327a4c86560d557fc2e5b4ead1ee47064449749f",
+      "skillPath": "skills/ai-ugc-factory/SKILL.md",
+      "source": "branded-dropshipping/skills",
+      "sourceType": "github"
+    },
+    "amazon-product-research": {
+      "commit": "2bcb8cb019cfac6a1e420b11f86209df5ea47686",
+      "computedHash": "e3a96e6e6688a15732c5fbdd5eb3a3b0e329acadf8563de7c89773a40ecdda54",
+      "skillPath": "amazon-product-research/SKILL.md",
+      "source": "nexscope-ai/Amazon-Skills",
+      "sourceType": "github"
+    },
+    "analytics": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "03520f3205d1bc19696a59ffe7f48e50e388cdfbde2edc93d2523e9b900e1f87",
+      "skillPath": "skills/analytics/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "auto-editor": {
+      "commit": "9974393021e05bc7c13f61dd2f6b45ab7eac3a2d",
+      "computedHash": "971daf282c35d27def1677bd56cd4bc4b9a7ec6a78ef5f25140d0590178e93b3",
+      "skillPath": "skills/auto-editor/SKILL.md",
+      "source": "wyattblue/auto-editor",
+      "sourceType": "github"
+    },
+    "auto-editor-effects": {
+      "commit": "9974393021e05bc7c13f61dd2f6b45ab7eac3a2d",
+      "computedHash": "d214a642a4d1e8eb9cee87384f7ca3106b396b0bcbdca4bb346de345773e360c",
+      "skillPath": "skills/auto-editor-effects/SKILL.md",
+      "source": "wyattblue/auto-editor",
+      "sourceType": "github"
+    },
+    "auto-editor-export": {
+      "commit": "9974393021e05bc7c13f61dd2f6b45ab7eac3a2d",
+      "computedHash": "db442ed10a72725d94c647dc236ed84009528aedc3c497f3d18283c020761f03",
+      "skillPath": "skills/auto-editor-export/SKILL.md",
+      "source": "wyattblue/auto-editor",
+      "sourceType": "github"
+    },
+    "auto-editor-transcribe": {
+      "commit": "9974393021e05bc7c13f61dd2f6b45ab7eac3a2d",
+      "computedHash": "fee46dd86dd276227f56ca20844cfdf57daac226e0861a379152d809ab5e3bba",
+      "skillPath": "skills/auto-editor-transcribe/SKILL.md",
+      "source": "wyattblue/auto-editor",
+      "sourceType": "github"
+    },
+    "auto-editor-transitions": {
+      "commit": "9974393021e05bc7c13f61dd2f6b45ab7eac3a2d",
+      "computedHash": "7faf97be267d7833dc4c30f156588efa0f4d18813b4b29075955b07e68172853",
+      "skillPath": "skills/auto-editor-transitions/SKILL.md",
+      "source": "wyattblue/auto-editor",
+      "sourceType": "github"
+    },
+    "banner-design": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "baoyu-url-to-markdown": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "computedHash": "c5652ee12b857f7efa6165dc20668b7bc567c57b722fbc0eaf2fcfeb8a995644",
+      "skillPath": "skills/baoyu-url-to-markdown/SKILL.md",
+      "source": "jimliu/baoyu-skills",
+      "sourceType": "github"
+    },
+    "baoyu-youtube-transcript": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "computedHash": "91f17e97ca2b82a6a34fc9fd30710121d9f93907982af75f9b8eef244af620e0",
+      "skillPath": "skills/baoyu-youtube-transcript/SKILL.md",
+      "source": "jimliu/baoyu-skills",
+      "sourceType": "github"
+    },
+    "brand": {
+      "commit": "d638695a5f42a9ccf347025b6703872183d86f1d",
+      "computedHash": "0bb282ea89391e8709f5d637d733d4b831178a08cddc31325f0500306cd6ae51",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "brand-intake": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "ac290459db68024cb9c401510769ee967aab8948ffe3794f0f8df87f707e4fca",
+      "skillPath": "brand-intake/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "canvas-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "caption-animation": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "49f3bf6e2e1f90fb9a7e9a9a9c9681717ff60fdcaab36ea548e36a34d6b4361e",
+      "skillPath": "skills/caption-animation/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "clips": {
+      "commit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136",
+      "computedHash": "c273c3fe5673b9ece70490449d87160c63bf76c72274fa173a9b7c3a06bcd9d3",
+      "skillPath": "skills/clips/SKILL.md",
+      "source": "melvynx/video-agent-skills",
+      "sourceType": "github"
+    },
+    "comment-mining": {
+      "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+      "computedHash": "b04130f646589c2c0ab729fc11a5e22fbb22ff3e38dfbca938d81a3734e20101",
+      "skillPath": "skills/comment-mining/SKILL.md",
+      "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "community-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "20973073c347b9aeccb6933aea1cfb6f3748f314af761673432ffd9ed6ad1e0c",
+      "skillPath": "skills/community-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "competitive-strategy": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "ff281051cd10a27609c72aeac26d705946f56005b89e456296125ca9d1655205",
+      "skillPath": "skills/competitive-strategy/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "competitor-profiling": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "76efcbc21f1aedb9003897638bba2adf265c05415e57444078c57a7a1021f3c2",
+      "skillPath": "skills/competitor-profiling/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "competitor-social-research": {
+      "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+      "computedHash": "23bcf408b2e8aaf38f173da6bbb599cfcbbd0963814252bd3e4a9ca84bbc1008",
+      "skillPath": "skills/competitor-social-research/SKILL.md",
+      "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "competitors": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "4a4740d93a85de0d5f3d5d99073a7ed2f953677dfefa9148654ff8ae6726018a",
+      "skillPath": "skills/competitors/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "content-strategy": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "36d68269151f5cf18c122516124e9427a1034132a2eb4ba977cb96a6c5ab927c",
+      "skillPath": "skills/content-strategy/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "conversion-tracking": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "ba57892331e44c4f836461a0e5c25166c264320cc13ea6eef8e941aaa232a5da",
+      "skillPath": "skills/conversion-tracking/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copy-editing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "creative-mechanics": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "babda8e37a1003a3a3808f2477cec7fb59f7bce3bdc7d2d2ff06f2cf4e71eef8",
+      "skillPath": "creative-mechanics/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "creative-strategy-engine": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "c01f251642c3a903099409ea29ecfb5146b17671f63177673504ce3499566865",
+      "skillPath": "creative-strategy-engine/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "1a0bee77286904e873563a1e2a15a2a98a4f7a73c317aa2dae779bbe257fbe86",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "customer-interviews": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "bc10ad67fb01b8723079c4620407febe7a47aa52a27a7047aa003861efcf7586",
+      "skillPath": "skills/customer-interviews/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "customer-research": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "8acf4898d060811ac99940b75f47293fe37b1f8da4ecdf81aa2511618587d5bb",
+      "skillPath": "skills/customer-research/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "deep-research": {
+      "commit": "f2f2c0fa4e7617ca84c86b63f4bb40f77a746933",
+      "computedHash": "2a7d4d092bb58c3add869b87a91f2b1fa82d497214677382d686189efa383bfc",
+      "skillPath": "SKILL.md",
+      "source": "199-biotechnologies/claude-deep-research-skill",
+      "sourceType": "github"
+    },
+    "deploy-to-vercel": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "d638695a5f42a9ccf347025b6703872183d86f1d",
+      "computedHash": "e18c068a2f22c82aac10cd2ea946720acc54c26a6c1cb93031106fe163766730",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "dropshipping-product-research": {
+      "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+      "computedHash": "2aa4113470215aecf55e8e75c90a38009f62cb63aa2807d38b984b75d17fe39e",
+      "skillPath": "dropshipping-product-research/SKILL.md",
+      "source": "nexscope-ai/eCommerce-Skills",
+      "sourceType": "github"
+    },
+    "dubbing": {
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "computedHash": "02199ec6cbcb7387988149082c8a4412a0cf66f8feb85e26c77771cb487df798",
+      "skillPath": "dubbing/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "emails": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "7b86787d2e388c4b8c0c7ca3909d70eb0f4297cf7803df67b1f3b932ee98f916",
+      "skillPath": "skills/emails/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "evaluating-startup-ideas": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "feb5f2b108e42b5a8beb7e9e837eabe318b06dcc0d366485a8071f21ff24d915",
+      "skillPath": "skills/evaluating-startup-ideas/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "hook-tactics": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "c7c07114b21f56450907a459e74d0ce1e535caffbf97de116923a11c63232585",
+      "skillPath": "hook-tactics/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "hook-voice-patterns": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "aba17b26d85fb2edbcc56f9f74b84a727f17a18ff26cecd6b9173e7acb9c0b6a",
+      "skillPath": "hook-voice-patterns/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "hook-writing": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "ccf6a89b46a36702c0c1fdc8a562ee291e053fef255092e2a89a3d92645a96de",
+      "skillPath": "hook-writing/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "hyperframes": {
+      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
+      "computedHash": "4538fb1f9dd34f7be278395b956562f699a58fea7f67bfe5ee5da1653741f8bd",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-cli": {
+      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
+      "computedHash": "2746c9df77fcba4d67f24a2eab498b4a82f928d06fa137c33bab7feb81d95891",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-registry": {
+      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
+      "computedHash": "cfcf1f25e3591f334dc98e237daf135c89d68f06c1994a18a621fca5cee1c392",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "idea-validation": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "ddbb1c1a331b3f829d0ac950748beef11cfeaf0e4d54e9592aa681ab16432971",
+      "skillPath": "skills/idea-validation/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "image": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "795f89f6d18f8f5292e271f7294467d1b34fd5300e94c65ffebaf72cc2d9c3fc",
+      "skillPath": "skills/image/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "influencer-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "6af66c88c80c4ccc4683ecbdfea454b0063259f02d610303fef43f75ffdf918a",
+      "skillPath": "skills/influencer-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "international-expansion": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "feb4f831533161bcb765342a1124a1cb9e9ac8864c783fc943141c95e138de92",
+      "skillPath": "skills/international-expansion/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "launch": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "ea7699102ca69abb4fe293b02ccb7335cf9aa5a5d0151536ed4d4107b7393654",
+      "skillPath": "skills/launch/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "launch-planning": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "c028d93d1037c5cc13efa9784495a47877e00f63fa2c1b4271d0b2226751f231",
+      "skillPath": "skills/launch-planning/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "lead-magnets": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "d6eea3541ee5761567d7a7ea7758e1a2900a386f86b042d34c1ee6240b9b00f9",
+      "skillPath": "skills/lead-magnets/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "logo-design": {
+      "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+      "computedHash": "1e43981509936ee4ba378f9cff590f5e547a6ed3d8b9a65ece6a43473b671ed1",
+      "skillPath": "skills/logo-design/SKILL.md",
+      "source": "kaankiziltug/logo-design-skill",
+      "sourceType": "github"
+    },
+    "marketing-ideas": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "98eaa42d604e487b9b39d8dd894bba95fb86d53154f5481f797ca23b8600d336",
+      "skillPath": "skills/marketing-ideas/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-plan": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "459dcd7d14db1148b0b0d4caebf4307a47a3508cb4a49b56892e4208442c7ca9",
+      "skillPath": "skills/marketing-plan/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-psychology": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "9542dca644cf683b8d171b962054679a51b2e740bfad0692c2edcfd85d129c9c",
+      "skillPath": "skills/marketing-psychology/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
+      "computedHash": "da0f1d1427633d542b363ff9649f1c5bee57e4c7b7ebe5becab5e0c6e6d8cbf2",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "music": {
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "computedHash": "526c5156d1c711c459c6ad8688a8bee245a6605545a59c0c46decc948337a701",
+      "skillPath": "music/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "naming-and-branding": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "1804a0d79d40691c6c8654b90a0e2eb2efde2162489356cdfb0b39785f296c3e",
+      "skillPath": "skills/naming-and-branding/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "offers": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "3641ad9980f4cfb0e5b8810b0cfecd7f724b9e0076152930c06de8884d1ad791",
+      "skillPath": "skills/offers/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "outlier-post-finder": {
+      "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+      "computedHash": "54e835e98db740c3ef6cda2c5f273b2b41bf82331168884bd44d03ead2d44457",
+      "skillPath": "skills/outlier-post-finder/SKILL.md",
+      "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "popups": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "c279f5d46798ad27c5a9ae04925bc22e346b04f372ced1d80b2bc5eee4459b16",
+      "skillPath": "skills/popups/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "positioning": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "dfab4830aafbd12484b9b29eddd2fc0977ff9f080259666ac54cf41c0b2daf8b",
+      "skillPath": "skills/positioning/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "pricing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "067870b996acc8f6d52b34c35e70e76c2ceb83dcdaad3ee1e1ef22910d2cd130",
+      "skillPath": "skills/pricing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "product-demand-research": {
+      "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+      "computedHash": "20c718d8328ce1241095675fdfff7ffddabc73a9f949d8c750761a5467b04610",
+      "skillPath": "skills/product-demand-research/SKILL.md",
+      "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "product-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "c1106720e3d801e9b731110ef22e7b1b055f65a4de32136762683307a74707bc",
+      "skillPath": "skills/product-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "reddit-customer-research": {
+      "commit": "ba641ba8a8a077a4a8f20246838e6c3c5931b0c9",
+      "computedHash": "8708a2f8780c0e58ac58be1a18b424e193852fb2192b28df5fe1e787b807bea2",
+      "skillPath": "skills/reddit-customer-research/SKILL.md",
+      "source": "branded-dropshipping/skills",
+      "sourceType": "github"
+    },
+    "referrals": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "42c702462e82f9c40063276db4c102c53b9562c4e49745f22c1520e43e89edf0",
+      "skillPath": "skills/referrals/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "f4dfae9c1b7d3ae4af86983b706fbbeb539e9b771927d86daf0541d55186135e",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "a688cbf375a867987906cf3c93383bd1a40e500573a8dc7fc8a219527418260e",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-create": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "5745b817779398925339164e8ad8094087efbaa1f04045c9ac02940fe52e9d16",
+      "skillPath": "skills/remotion-create/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-multimedia": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "6f404ff1f5c8fb4bfc760cfa4a2961c472da696d7e8181c17251c024acf27445",
+      "skillPath": "skills/remotion-multimedia/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-render": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "5b2b927c920d6f9574d16ffce53a1d0df85b8882ac8486974ceb4e055cae5620",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "retargeting-funnel": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "e26bfeef001323a8ab0210a9db028596e65633c859b64221f5ad9282e1d16f6e",
+      "skillPath": "skills/retargeting-funnel/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "reverse-any-video": {
+      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
+      "computedHash": "7caabe833b4754547172f08c37654a237212b8fa91852f68c722c8c9aee4914b",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "reverse-engineer-any-store": {
+      "commit": "ba641ba8a8a077a4a8f20246838e6c3c5931b0c9",
+      "computedHash": "a7446de2dbb27484e2e43f44abaab19edfc008aad1aadff2e01216b768221ec9",
+      "skillPath": "skills/reverse-engineer-any-store/SKILL.md",
+      "source": "branded-dropshipping/skills",
+      "sourceType": "github"
+    },
+    "review-audit": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "e4feda7d5042eef9a01b9e78fc14c4319ecc8db81734611b1fc6b20b0643de50",
+      "skillPath": "review-audit/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "sales-enablement": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "a097c96210ed88e19fdb3a43b4b9e53a4f394bf5942d96af3c1f2c1b3c8b93e8",
+      "skillPath": "skills/sales-enablement/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "schema": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "387228e77445bde085ab9ed4041283af5209c412ad7e594f6b49cef4084d68ea",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "short-editing": {
+      "commit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136",
+      "computedHash": "404ad5d0a1e765c559370d66cdd3e342e5d57b07db1bef213ba63e1c72497c0e",
+      "skillPath": "skills/short-editing/SKILL.md",
+      "source": "melvynx/video-agent-skills",
+      "sourceType": "github"
+    },
+    "short-form-video": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "1aa2448b3679932f56bccddfa53ef1249047f0591df133b18db796d731fef575",
+      "skillPath": "skills/short-form-video/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "slideshow": {
+      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
+      "computedHash": "b0c3701a36602b39c169cbcbde5918e8c0f5dcadf93535d55f0578deb445f24d",
+      "skillPath": "skills/slideshow/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "social": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "04a090089fa5f39d2ddbe1ae1db0548a66101c8a541f8b3874769643bfcef7ad",
+      "skillPath": "skills/social/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "sound-effects": {
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "computedHash": "5c0a1d653194633986f9887c599f3f98c595bce0fcb0e16dc5d90935ec65a6df",
+      "skillPath": "sound-effects/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "speech-to-text": {
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "computedHash": "d29cb5c7e89ea89a33e32cc1653552342cabf092b60b84dc58a42d05cba5da2f",
+      "skillPath": "speech-to-text/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "steal": {
+      "commit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136",
+      "computedHash": "fa037217f27a9aa653990d613e1dfa9162181b87a8543c448be9ea3415833dc2",
+      "skillPath": "skills/steal/SKILL.md",
+      "source": "melvynx/video-agent-skills",
+      "sourceType": "github"
+    },
+    "style-sampling": {
+      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
+      "computedHash": "363a54cf4d4dc30dc50864405f97267b9d3460fcdf34638149b244d3157f928c",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "talking-head-b-roll": {
+      "commit": "bcd56742a8a99edaa699a6f7bc5a45922a8ec567",
+      "computedHash": "6eba23c4ccaca57f373d97cbbfcfbef9ec12f5fb2c1e4511b7144855ea64f45e",
+      "skillPath": "skills/talking-head-b-roll/SKILL.md",
+      "source": "iart-ai/b-roll-skills",
+      "sourceType": "github"
+    },
+    "text-to-speech": {
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "computedHash": "fec523d1f12af3c06c94783129f2d556fafc9309ee3f13578170f7ef33c5f97e",
+      "skillPath": "text-to-speech/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "theme-factory": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "f426a07c06316201360be19324f2689c5bd3ab2d1669848c9383c321efa4386f",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "tiktok-shop-product-research": {
+      "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+      "computedHash": "c39ca197716ee6cb2edd0db25b11fc106296ecc381d8c9d25a570dfc74bd4605",
+      "skillPath": "tiktok-shop-product-research/SKILL.md",
+      "source": "nexscope-ai/eCommerce-Skills",
+      "sourceType": "github"
+    },
+    "tiktok-shop-trending-products": {
+      "commit": "55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a",
+      "computedHash": "d100489dcb229cf76d0cee9b2e32ac860fc613d8675057b7ef822b9513b3b32f",
+      "skillPath": "tiktok-shop-trending-products/SKILL.md",
+      "source": "nexscope-ai/eCommerce-Skills",
+      "sourceType": "github"
+    },
+    "transcript-intelligence": {
+      "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+      "computedHash": "20a2e054b02e149ba822740f094ca504b4327b98899134a3c53a55fa3abb9515",
+      "skillPath": "skills/transcript-intelligence/SKILL.md",
+      "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "trend-discovery": {
+      "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
+      "computedHash": "9011bf7fbb1246fdebfc89499a8b0bab049589e34a7f94cb3dd204af152a5501",
+      "skillPath": "skills/trend-discovery/SKILL.md",
+      "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "ugc-ad-scripts": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "b4919a760e0c35ea6a05fb45fbaf4ac5740fe47ed39fbfaf635ec46341973be3",
+      "skillPath": "skills/ugc-ad-scripts/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "video": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b57cfe02c3223e4cae063161021e9b9643bb9399c3989ee1228cbdfeb3a7d871",
+      "skillPath": "skills/video/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "viral-hook-formats": {
+      "commit": "ba641ba8a8a077a4a8f20246838e6c3c5931b0c9",
+      "computedHash": "ec3801eb23f88910817ff16eb0e3a575490e41a4161dc8489f40d26f3a922366",
+      "skillPath": "skills/viral-hook-formats/SKILL.md",
+      "source": "branded-dropshipping/skills",
+      "sourceType": "github"
+    },
+    "visual-formats": {
+      "commit": "8e467a3547dcd2118e4d08fa58099553677d52ff",
+      "computedHash": "77467d45562e05542f50911cd955db117ce3301908d5bf79fef5c8d1dfe8acc9",
+      "skillPath": "visual-formats/SKILL.md",
+      "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "voice-changer": {
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "computedHash": "c7dbca7fbc40c9216f0065d2d4aaa015e297280922dec2a6659a3ffd4d3b416c",
+      "skillPath": "voice-changer/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "voice-isolator": {
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "computedHash": "8bc07ba491ce751835f29027fb879f54e518851bcb60fd29d1e0c39cc3a2547d",
+      "skillPath": "voice-isolator/SKILL.md",
+      "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "watch": {
+      "commit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "computedHash": "26c7f5055f38651b6da2649506ad34f3d98ade4b540e417acb74efbf3258bf72",
+      "skillPath": "skills/watch/SKILL.md",
+      "source": "bradautomates/claude-video",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "winning-product-research": {
+      "commit": "ba641ba8a8a077a4a8f20246838e6c3c5931b0c9",
+      "computedHash": "34340837a6b7ed961600ef406954a232c1651b9e6486134f5f95afbd1936462e",
+      "skillPath": "skills/winning-product-research/SKILL.md",
+      "source": "branded-dropshipping/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
