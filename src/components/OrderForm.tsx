@@ -206,7 +206,7 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
   const bad = (k: string) => !!errors[k];
   const err = (k: string) => errors[k] && <p className="mt-1.5 flex items-center gap-1 text-sm font-semibold text-sale">⚠️ {errors[k]}</p>;
   const box = (k: string) => `group relative flex items-center rounded-2xl border-2 bg-white transition focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10 ${bad(k) ? "border-sale/60 bg-sale/5" : "border-line"}`;
-  const input = "peer w-full min-w-0 appearance-none bg-transparent py-3.5 pl-4 pr-12 text-base font-semibold text-navy outline-none placeholder:font-normal placeholder:text-muted/80 disabled:cursor-not-allowed disabled:text-muted";
+  const input = "peer w-full min-w-0 appearance-none bg-transparent py-3 pl-4 pr-12 text-base font-semibold text-navy outline-none placeholder:font-normal placeholder:text-muted/80 disabled:cursor-not-allowed disabled:text-muted";
   const icon = (d: string) => <span className="pointer-events-none absolute right-4 text-muted transition group-focus-within:text-brand"><Ico d={d} /></span>;
   const chev = <span className="pointer-events-none absolute left-4 text-muted"><Ico d={I.chev} className="size-4" /></span>;
   const label = (t: string, n: number) => (
@@ -241,7 +241,7 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
         </div>
       </div>
 
-      <div className="space-y-6 p-4 md:p-6">
+      <div className="space-y-4 p-4 md:p-6">
         {offers.length > 0 && (
           <fieldset>
             {label("🎁 اختار العرض", ++n)}
@@ -283,16 +283,13 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
         )}
 
         <div>
-          {label("معلوماتك", ++n)}
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-2.5 md:grid-cols-2">
             <div><div className={box("name")}>{icon(I.user)}<input name="name" autoComplete="name" placeholder="الاسم واللقب" aria-label="الاسم واللقب" className={input} required /></div>{err("name")}</div>
             <div><div className={box("phone")}>{icon(I.phone)}<input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="رقم الهاتف (05 / 06 / 07)" aria-label="رقم الهاتف" className={input} required /></div>{err("phone")}</div>
           </div>
-          <p className="mt-2 text-xs text-muted">🔒 نستعملو رقمك باش نتصلو بيك على هاد الطلبية ونبعثولك التأكيد والتتبع على الواتساب 💬، ويخرج مشفّر لفيسبوك وتيك توك باش نقيسو الإعلانات</p>
         </div>
 
         <div>
-          {label("وين نوصلوهالك؟", ++n)}
           <div className={box("wilaya")}>{icon(I.pin)}
             <select value={wilaya} onChange={(e) => { setWilaya(e.target.value ? Number(e.target.value) : ""); clearErr("wilaya"); }} className={`${input} cursor-pointer ${wilaya === "" ? "font-normal text-muted" : ""}`} aria-label="الولاية" required>
               <option value="">اختار الولاية</option>
@@ -301,27 +298,24 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
           </div>
           {err("wilaya")}
 
-          <div data-field="method" tabIndex={-1} className="mt-3 grid grid-cols-2 gap-2 outline-none">
+          <div data-field="method" tabIndex={-1} className="mt-2.5 grid grid-cols-2 gap-2 outline-none">
             {([["home", "للدار", I.home, w?.home ?? null, true], ["desk", "للمكتب", I.desk, w?.desk ?? null, hasDesk]] as const).map(([k, t, ic, price, ok]) => {
               const on = method === k, off = !!w && (!ok || price == null);
               return (
                 <button type="button" key={k} disabled={off} onClick={() => { setMethod(k); clearErr("method"); }} aria-pressed={on}
-                  className={`flex items-center gap-2.5 rounded-2xl border-2 p-3 text-right transition disabled:cursor-not-allowed disabled:opacity-45 ${on ? "border-brand bg-brand/5" : "border-line bg-white hover:border-brand/40"}`}>
-                  <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${on ? "bg-brand text-white" : "bg-soft text-navy"}`}><Ico d={ic} /></span>
-                  <span className="min-w-0">
-                    <b className="block font-extrabold text-navy">{t}</b>
-                    <span className="text-xs font-bold">{!w ? <span className="font-semibold text-muted">اختار الولاية</span>
-                      : off ? <span className="font-semibold text-muted">ما كانش مكتب</span>
-                      : free ? <span className="text-ok">مجاني <s className="font-semibold text-muted">{formatPrice(price!)}</s></span>
-                      : <span className="text-brand">{formatPrice(price!)}</span>}</span>
-                  </span>
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border-2 px-2 py-2.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-45 ${on ? "border-brand bg-brand/5 text-brand" : "border-line bg-white text-navy hover:border-brand/40"}`}>
+                  <Ico d={ic} className="size-4 shrink-0" />
+                  <b className="font-extrabold">{t}</b>
+                  {w && <span className="text-xs font-bold">{off ? <span className="font-semibold text-muted">ما كانش</span>
+                    : free ? <span className="text-ok">مجاني</span>
+                    : formatPrice(price!)}</span>}
                 </button>
               );
             })}
           </div>
           {err("method")}
 
-          <div className="mt-3">
+          <div className="mt-2.5">
             <div className={box("commune")}>{icon(method === "desk" ? I.desk : I.pin)}
               {shown ? (
                 <>
@@ -343,25 +337,20 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
         <input name="dhi_hp_x" tabIndex={-1} autoComplete="new-password" className="hidden" aria-hidden />
 
         {offers.length === 0 && (
-          <div className="flex items-center justify-between rounded-2xl border-2 border-line p-3">
+          <div className="flex items-center justify-between rounded-xl border-2 border-line px-3 py-1.5">
             <span className="font-extrabold text-navy">الكمية</span>
             <div className="flex items-center gap-3" dir="ltr">
-              <button type="button" aria-label="نقّص" onClick={() => setQty((q) => Math.max(1, q - 1))} className="size-10 rounded-xl bg-soft text-xl font-bold text-navy transition hover:bg-brand hover:text-white">−</button>
+              <button type="button" aria-label="نقّص" onClick={() => setQty((q) => Math.max(1, q - 1))} className="size-9 rounded-xl bg-soft text-xl font-bold text-navy transition hover:bg-brand hover:text-white">−</button>
               <span className="w-6 text-center text-lg font-extrabold">{qty}</span>
-              <button type="button" aria-label="زيد" onClick={() => setQty((q) => Math.min(10, q + 1))} className="size-10 rounded-xl bg-soft text-xl font-bold text-navy transition hover:bg-brand hover:text-white">+</button>
+              <button type="button" aria-label="زيد" onClick={() => setQty((q) => Math.min(10, q + 1))} className="size-9 rounded-xl bg-soft text-xl font-bold text-navy transition hover:bg-brand hover:text-white">+</button>
             </div>
           </div>
         )}
 
-        {/* الحساب */}
-        <div className="rounded-2xl bg-gradient-to-b from-soft to-white p-4 ring-1 ring-line">
-          <p className="mb-3 text-sm font-extrabold text-navy">🧾 ملخص الطلبية</p>
-          <dl className="space-y-2 text-sm">
-            <div className="flex justify-between"><dt className="text-muted">{offer && offers.length ? pieces(qty) : `المنتج × ${qty}`}</dt><dd className="font-bold">{formatPrice(subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted">التوصيل {w && `(${method === "desk" ? "للمكتب" : "للدار"})`}</dt>
-              <dd className="font-bold">{fee === null ? (free ? <span className="text-ok">مجاني 🎁</span> : "—") : fee === 0 ? <span className="text-ok">مجاني 🎁 {normalFee ? <s className="text-xs font-semibold text-muted">{formatPrice(normalFee)}</s> : null}</span> : formatPrice(fee)}</dd></div>
-            <div className="flex items-baseline justify-between border-t border-dashed border-line pt-3"><dt className="font-extrabold text-navy">المجموع</dt><dd className="text-2xl font-extrabold text-brand">{formatPrice(total)}</dd></div>
-          </dl>
+        {/* الحساب: سطر واحد */}
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-soft px-3 py-2.5 text-sm">
+          <span className="text-muted">🚚 التوصيل: <b className="text-navy">{fee === null ? (free ? <span className="text-ok">مجاني</span> : "—") : fee === 0 ? <span className="text-ok">مجاني 🎁</span> : formatPrice(fee)}</b></span>
+          <span className="font-extrabold text-navy">المجموع: <b className="text-lg text-brand">{formatPrice(total)}</b></span>
         </div>
 
         {msg && <p className="rounded-xl bg-sale/10 p-3 text-sm font-semibold text-sale">{msg}</p>}
@@ -370,12 +359,7 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
           {busy ? "جاري الإرسال..." : <>أكّد الطلبية — {formatPrice(total)} <span aria-hidden className="transition group-hover:-translate-x-1">←</span></>}
         </button>
 
-        <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-bold text-navy">
-          <span className="rounded-xl bg-soft px-1 py-2">💵<br />الدفع عند الاستلام</span>
-          <span className="rounded-xl bg-soft px-1 py-2">{free ? "🎁" : "🚚"}<br />{free ? "توصيل مجاني" : "58 ولاية"}</span>
-          <span className="rounded-xl bg-soft px-1 py-2">📞<br />نتصلو بيك نأكدو</span>
-        </div>
-        <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted"><Ico d={I.lock} className="size-3.5" /> معلوماتك محمية — ما تخلص حتى توصلك السلعة</p>
+        <p className="text-center text-[11px] leading-5 text-muted"><b className="text-navy">💵 الدفع عند الاستلام · 📞 نتصلو بيك نأكدو</b><br /><Ico d={I.lock} className="inline size-3" /> رقمك للتأكيد والتتبع، ويخرج مشفّر لفيسبوك وتيك توك باش نقيسو الإعلانات</p>
       </div>
     </form>
   );
