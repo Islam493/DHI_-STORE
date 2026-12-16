@@ -30,8 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = "حطّها في بلاصة اللمبة، وشوف دارك وهدر معاها من تيليفونك وين ما كنت. 360°، رؤية ليلية، إنذار. الدفع عند الاستلام، توصيل لـ 58 ولاية.";
   return {
     title, description,
-    alternates: { canonical: `/products/${p.slug}` },
-    robots: { index: false, follow: true },
+    alternates: { canonical: A },
     openGraph: { title, description, url: `${A}`, images: [`${A}/hero.webp`] },
   };
 }

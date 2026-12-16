@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_COOKIE, readSession } from "@/lib/auth";
 import shopify from "@/data/shopify-redirects.json";
+import { landingFor } from "@/lib/landing-pages";
 
 // روابط شوبيفاي القدام (الإعلانات، البوستات، جوجل) → الصفحة الصحيحة فالمتجر الجديد
 const OLD = new Map(Object.entries(shopify as Record<string, string>).map(([k, v]) => [k.normalize("NFC").toLowerCase(), v]));
@@ -9,16 +10,19 @@ const oldProduct = (handle: string) => OLD.get(decode(handle).normalize("NFC").t
 
 function legacy(req: NextRequest) {
   const parts = req.nextUrl.pathname.split("/").filter(Boolean);
-  const to = (path: string) => {
+  const to = (path: string, status = 301) => {
     const url = req.nextUrl.clone();
     url.pathname = path;
     url.search = req.nextUrl.search; // نخليو utm_… تاع الإعلانات
-    return NextResponse.redirect(url, 301);
+    return NextResponse.redirect(url, status);
   };
   // /products/<handle> و /collections/<x>/products/<handle>
   const pi = parts.indexOf("products");
   if (pi >= 0 && parts[pi + 1]) {
     const slug = oldProduct(parts[pi + 1]);
+    // المنتج اللي عندو صفحة هبوط: الصفحة القديمة تتنحّى وتحوّل ليها (307 باش نقدرو نرجعوها)
+    const lp = landingFor(slug ?? (pi === 0 ? decode(parts[1]).normalize("NFC") : ""));
+    if (lp) return to(lp.href, 307);
     if (slug) return to(`/products/${slug}`);
     if (pi === 0) return NextResponse.next(); // رابط جديد عادي
   }
