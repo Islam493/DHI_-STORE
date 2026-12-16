@@ -14,11 +14,39 @@
       "source": "mbfinotti/advertising-skills",
       "sourceType": "github"
     },
+    "ad-attribution-gap": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "c605c6c2b950c9e501deba1009bed8e5a1bffd2ecbd421355c9afb0c167abdc4",
+      "skillPath": "skills/ad-attribution-gap/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ad-audience-targeting": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "63c7b74310197dc20dcdfeaa118d4d4e4db6a6f0a76294688f2feb2fbb9fe1c9",
+      "skillPath": "skills/ad-audience-targeting/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ad-copy-variants": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "ef4a35f9faf7f6162d21c91fca0767c45a0c439a77a2724e2b8b48ba1b557bc3",
+      "skillPath": "skills/ad-copy-variants/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
     "ad-creative": {
       "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "computedHash": "d5938e4e53e60fc935906faf8288ba17c455632efd1b4b8b95eb99fcee2a268b",
       "skillPath": "skills/ad-creative/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ad-creative-brief": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "cc59f2f45da82408bdfe6803c63d02075db6065c6ad67f8c06d5a763697173ab",
+      "skillPath": "skills/ad-creative-brief/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
       "sourceType": "github"
     },
     "ad-creative-fatigue": {
@@ -47,6 +75,13 @@
       "computedHash": "11d4c77df86d5947d664551d5f84ad6fb8f8c474a24cabbecf067c18c6fcca57",
       "skillPath": "skills/ad-library-teardown/SKILL.md",
       "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "ad-spend-allocation": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "fbd91d381f96d06fe89ed457b38756e1b3373bd1d9e0fd3f7973896c105022c3",
+      "skillPath": "skills/ad-spend-allocation/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
       "sourceType": "github"
     },
     "ad-swipe-file": {
@@ -201,6 +236,13 @@
       "computedHash": "ac290459db68024cb9c401510769ee967aab8948ffe3794f0f8df87f707e4fca",
       "skillPath": "brand-intake/SKILL.md",
       "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "cac-roas-benchmark": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "e60eb51889599bdd32322cd1b1b993f2674405447a5d4b9a8adb8c4d3f5f0819",
+      "skillPath": "skills/cac-roas-benchmark/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
       "sourceType": "github"
     },
     "canvas-design": {
@@ -414,15 +456,15 @@
       "sourceType": "github"
     },
     "hyperframes": {
-      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
-      "computedHash": "4538fb1f9dd34f7be278395b956562f699a58fea7f67bfe5ee5da1653741f8bd",
+      "commit": "b8a50264a1fcef0b08e4d3a7ada1562fc64915b1",
+      "computedHash": "b7b99186e6e274b3f9ba4c83c141cf48377450262ba3d562956c10c1acae45ae",
       "skillPath": "skills/hyperframes/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
     "hyperframes-cli": {
-      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
-      "computedHash": "2746c9df77fcba4d67f24a2eab498b4a82f928d06fa137c33bab7feb81d95891",
+      "commit": "b8a50264a1fcef0b08e4d3a7ada1562fc64915b1",
+      "computedHash": "42a1e80f7dad1b3b240ca76bf35676e06b5b68257c42014f79dac39ed7e7632a",
       "skillPath": "skills/hyperframes-cli/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
@@ -490,6 +532,13 @@
       "source": "kaankiziltug/logo-design-skill",
       "sourceType": "github"
     },
+    "lookalike-audience-seeds": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "a90262485eafa4ecacdb38fdd2c65697872d708eec72a45150ce4dc5ae235647",
+      "skillPath": "skills/lookalike-audience-seeds/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
     "marketing-ideas": {
       "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "computedHash": "98eaa42d604e487b9b39d8dd894bba95fb86d53154f5481f797ca23b8600d336",
@@ -512,8 +561,8 @@
       "sourceType": "github"
     },
     "media-use": {
-      "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
-      "computedHash": "da0f1d1427633d542b363ff9649f1c5bee57e4c7b7ebe5becab5e0c6e6d8cbf2",
+      "commit": "b8a50264a1fcef0b08e4d3a7ada1562fc64915b1",
+      "computedHash": "a04f23ccee0ae06d2dc06c9895e2d2f181feee3ffda024869d56908d326a3ddb",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
@@ -544,6 +593,20 @@
       "computedHash": "54e835e98db740c3ef6cda2c5f273b2b41bf82331168884bd44d03ead2d44457",
       "skillPath": "skills/outlier-post-finder/SKILL.md",
       "source": "scrapecreators/social-media-research-skills",
+      "sourceType": "github"
+    },
+    "paid-landing-page-audit": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "37d0b2f6e96dc3309a56d9e15e01f2f2c046d184f47c1db09e5dd8f7b5441922",
+      "skillPath": "skills/paid-landing-page-audit/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "paid-media-scaling": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "3b7827b197a17d3b7a9183f5a1e92c616224588336746607eb79f211f12c5104",
+      "skillPath": "skills/paid-media-scaling/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
       "sourceType": "github"
     },
     "popups": {
@@ -663,6 +726,13 @@
       "computedHash": "a097c96210ed88e19fdb3a43b4b9e53a4f394bf5942d96af3c1f2c1b3c8b93e8",
       "skillPath": "skills/sales-enablement/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "sales-objection-handling": {
+      "commit": "b2ed3628695e523919af440eab77648e16c5eea8",
+      "computedHash": "2332509b634aa48512db203a71ef17279131b017da666d1480a0d308d972cab2",
+      "skillPath": "skills/sales-objection-handling/SKILL.md",
+      "source": "mbfinotti/sales-skills",
       "sourceType": "github"
     },
     "schema": {
@@ -810,6 +880,13 @@
       "computedHash": "b57cfe02c3223e4cae063161021e9b9643bb9399c3989ee1228cbdfeb3a7d871",
       "skillPath": "skills/video/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "video-editing": {
+      "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
+      "computedHash": "b1a66c7e9337e7030cfef7c5a8b2a519123e63c8fef710105118eab89641e505",
+      "skillPath": "skills/video-editing/SKILL.md",
+      "source": "affaan-m/ECC",
       "sourceType": "github"
     },
     "viral-hook-formats": {
