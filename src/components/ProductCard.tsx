@@ -2,11 +2,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { formatPrice } from "@/lib/config";
 import { discountPercent, isOut, type Product } from "@/lib/catalog";
+import { landingFor } from "@/lib/landing-pages";
 
-export default function ProductCard({ p, priority = false }: { p: Product; priority?: boolean }) {
+export default function ProductCard({ p: base, priority = false }: { p: Product; priority?: boolean }) {
+  // إذا عندو صفحة هبوط: الكارطة تودّي ليها وتبيّن سعرها (بلا سعر مشطوب أقل منو)
+  const lp = landingFor(base.slug, base.variants);
+  const p = lp ? { ...base, price: lp.price, compareAtPrice: base.compareAtPrice && base.compareAtPrice > lp.price ? base.compareAtPrice : null } : base;
   const off = discountPercent(p);
   return (
-    <Link href={`/products/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-lg">
+    <Link href={lp ? lp.href : `/products/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-lg">
       <div className="relative aspect-square bg-soft">
         <Image src={p.images[0]} alt={p.name} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover transition duration-300 group-hover:scale-105" priority={priority} />
         {isOut(p) && <span className="absolute inset-x-0 bottom-0 bg-navy/85 py-1.5 text-center text-xs font-bold text-white">نفذ المخزون</span>}

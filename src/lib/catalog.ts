@@ -3,6 +3,7 @@ import landingSeed from "@/data/landing.json";
 import { dbSelect, hasSupabase } from "./db";
 import { getSettings } from "./settings";
 import { packImages } from "./design-packs";
+import { landingFor } from "./landing-pages";
 
 export type Variant = { name: string; price: number };
 // عرض: عدد القطع والسعر الكامل تاعهم (مثال: 2 قطع بـ 10,000 دج)
@@ -190,9 +191,11 @@ export function searchProducts(list: Product[], q: string) {
 export type SortKey = "featured" | "price-asc" | "price-desc" | "discount";
 export function sortProducts(list: Product[], sort: SortKey) {
   const l = [...list];
-  if (sort === "price-asc") l.sort((a, b) => a.price - b.price);
-  if (sort === "price-desc") l.sort((a, b) => b.price - a.price);
-  if (sort === "discount") l.sort((a, b) => discountPercent(b) - discountPercent(a));
+  // السعر اللي يبان فالكارطة (صفحة الهبوط إذا كاينة)
+  const shown = (p: Product) => { const lp = landingFor(p.slug, p.variants); return lp ? { price: lp.price, compareAtPrice: p.compareAtPrice && p.compareAtPrice > lp.price ? p.compareAtPrice : null } : p; };
+  if (sort === "price-asc") l.sort((a, b) => shown(a).price - shown(b).price);
+  if (sort === "price-desc") l.sort((a, b) => shown(b).price - shown(a).price);
+  if (sort === "discount") l.sort((a, b) => discountPercent(shown(b)) - discountPercent(shown(a)));
   if (sort === "featured") l.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   return l;
 }
