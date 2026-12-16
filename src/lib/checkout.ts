@@ -2,6 +2,7 @@
 import { getProduct } from "./catalog";
 import { getWilayas } from "./settings";
 import { saveOrder, type Order } from "./orders";
+import { landingPrice } from "./landing-pages";
 import { adjustStock } from "./stock";
 import { carrier, communes, type Commune } from "./ecotrack";
 import { formatPrice } from "./config";
@@ -17,6 +18,7 @@ export type CheckoutInput = {
   name?: unknown;
   phone?: unknown;
   note?: unknown;
+  lp?: unknown; // صفحة الهبوط اللي جات منها الطلبية (سعرها الخاص من landing-pages.ts)
 };
 
 export type CheckoutResult =
@@ -79,13 +81,17 @@ export async function placeOrder(input: CheckoutInput, opts: { ip?: string | nul
     else { unitPrice = v.price; variant = v.name; }
   }
 
+  // صفحة الهبوط: سعرها الخاص (العروض ما يتحسبوش معاه)
+  const lpPrice = landingPrice(input.lp, product);
+  if (lpPrice) unitPrice = lpPrice;
+
   const baseFee = wilaya ? (method === "desk" ? wilaya.desk : wilaya.home) : null;
   // توصيل مجاني لهاد المنتج: نفس الطرق (المكتب غير وين كاين) بصح بلا ثمن
   const fee = baseFee === null ? null : product.freeShipping ? 0 : baseFee;
   if (wilaya && fee === null) errors.method = "ما كانش مكتب فهاد الولاية، اختار التوصيل للدار";
 
   // العروض: عدد القطع بسعر كامل (غير للمنتجات بلا أنواع)
-  const offer = !product.variants.length ? (product.offers || []).find((o) => o.qty === quantity) : undefined;
+  const offer = !product.variants.length && !lpPrice ? (product.offers || []).find((o) => o.qty === quantity) : undefined;
   const subtotal = offer ? offer.price : unitPrice * quantity;
   if (offer) unitPrice = Math.round(offer.price / offer.qty);
 
@@ -109,7 +115,7 @@ export async function placeOrder(input: CheckoutInput, opts: { ip?: string | nul
     unit_price: unitPrice,
     shipping_fee: fee!,
     total: subtotal + fee!,
-    note: [opts.extraNote || "", handTyped ? "⚠️ البلدية مكتوبة باليد: تأكد منها قبل الإرسال" : "", offer ? `🎁 عرض: ${offer.qty} قطع بـ ${formatPrice(offer.price)}` : "", product.freeShipping ? "🚚 توصيل مجاني" : "", note].filter(Boolean).join(" — "),
+    note: [opts.extraNote || "", handTyped ? "⚠️ البلدية مكتوبة باليد: تأكد منها قبل الإرسال" : "", offer ? `🎁 عرض: ${offer.qty} قطع بـ ${formatPrice(offer.price)}` : "", lpPrice ? `📄 من صفحة الهبوط (${formatPrice(lpPrice)})` : "", product.freeShipping ? "🚚 توصيل مجاني" : "", note].filter(Boolean).join(" — "),
     ip: opts.ip ?? null,
   };
 

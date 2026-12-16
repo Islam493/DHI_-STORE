@@ -11,14 +11,15 @@ import Reveal from "@/components/Reveal";
 import Reviews from "@/components/Reviews";
 import Trust from "@/components/Trust";
 import ViewTracker from "@/components/ViewTracker";
-import { discountPercent, getProduct, isLow, isOut } from "@/lib/catalog";
+import { getProduct, isLow, isOut, type Product } from "@/lib/catalog";
 import { formatPrice } from "@/lib/config";
+import { landingPrice } from "@/lib/landing-pages";
 import { getSettings, getWilayas } from "@/lib/settings";
 import { getReviews } from "@/lib/reviews";
 
 // صفحة هبوط خاصة بكاميرا اللمبة (للإعلانات): الزاوية «دارك في صبعك 👆» كيما الإعلان.
-// السعر والمخزون والفورميلار من نفس المنتج فاللوحة (bulb-camera-360) ← الطلبية تتسجل بالسعر الصحيح.
-// الصور والفيديو (بلا صوت) من لقطات الإعلان: public/lp/bulb-camera-360/
+// المنتج والمخزون من اللوحة (bulb-camera-360)، بصح السعر خاص بهاذ الصفحة (5,900 فـ landing-pages.ts، يتحسب فالسيرفر).
+// كل الصور والفيديو (بلا صوت) من الفيديوهات اللي بعث صاحب المتجر: public/lp/bulb-camera-360/
 const SLUG = "bulb-camera-360";
 const A = "/lp/bulb-camera-360";
 
@@ -31,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title, description,
     alternates: { canonical: `/products/${p.slug}` },
     robots: { index: false, follow: true },
-    openGraph: { title, description, url: `${A}`, images: ["/ads/bulb-camera-360/photo-s.webp"] },
+    openGraph: { title, description, url: `${A}`, images: [`${A}/hero.webp`] },
   };
 }
 
@@ -58,6 +59,13 @@ const worries = [
   { icon: "🏪", text: "الحانوت مسكّر… وانت بعيد عليه." },
 ];
 
+const photos = [
+  { img: `${A}/lens.webp`, text: "العدسة والأضواء" },
+  { img: `${A}/tilt.webp`, text: "تدور وتطلع وتهبط" },
+  { img: `${A}/base.webp`, text: "تتلوّى كيما اللمبة" },
+  { img: `${A}/mounted.webp`, text: "مركّبة فالسقف" },
+];
+
 const uses = ["🏠 الدار", "🏪 الحانوت", "🏢 المكتب", "🚪 المدخل", "🚗 الكاراج"];
 
 const extraFaqs = [
@@ -71,10 +79,13 @@ export default async function BulbLanding() {
   if (!p) notFound();
   const [wilayas, settings, productReviews] = await Promise.all([getWilayas(), getSettings(), getReviews(p.id)]);
   const L = p.landing;
-  const off = discountPercent(p);
   const out = isOut(p);
-  const price = formatPrice(p.price);
-  const compare = off > 0 ? formatPrice(p.compareAtPrice!) : undefined;
+  // السعر تاع الصفحة (نفسو اللي يتحسب فالطلبية)، بلا سعر مشطوب وبلا عروض
+  const unit = landingPrice(SLUG, p) ?? p.price;
+  const before = p.compareAtPrice && p.compareAtPrice > unit ? p.compareAtPrice : null;
+  const lpProduct: Product = { ...p, price: unit, compareAtPrice: before, offers: [], images: [`${A}/hero.webp`, ...p.images] };
+  const price = formatPrice(unit);
+  const compare = before ? formatPrice(before) : undefined;
   // آراء حقيقية برك (من اللوحة)، وكي يكونو مخبيين فاللوحة يقعدو مخبيين
   const reviewsOn = L?.hideReviews !== true && productReviews.length > 0;
   const seen = new Set<string>();
@@ -83,7 +94,7 @@ export default async function BulbLanding() {
 
   return (
     <div className="pb-28">
-      <ViewTracker id={p.id} name={p.name} value={p.price} />
+      <ViewTracker id={p.id} name={p.name} value={unit} />
 
       {/* 1. الهيرو: الزاوية تاع الإعلان + الصورة + السعر */}
       <section className="relative overflow-hidden bg-gradient-to-b from-navy to-navy-2 text-white">
@@ -96,20 +107,18 @@ export default async function BulbLanding() {
             <p className="mx-auto mt-3 max-w-md text-lg leading-8 text-white/85 md:mx-0">حطّها فبلاصة اللمبة… وشوف دارك، اسمعها، وهدر معاها من تيليفونك، <b className="text-white">وين ما كنت</b>.</p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[19rem] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-sm md:self-center">
-            <div className="absolute inset-0 rounded-full border-2 border-dashed border-sky-300/40 animate-[spin_28s_linear_infinite] motion-reduce:animate-none" aria-hidden />
-            {/* الصورة مقصوصة دايرة: الخلفية تاعها تولّي هي الدايرة (ما يبانش المربع) */}
-            <div className="relative aspect-square p-6">
-              <div className="m-float relative size-full overflow-hidden rounded-full bg-white shadow-2xl ring-4 ring-white/10">
-                <Image src="/ads/bulb-camera-360/photo-s.webp" alt={p.name} fill priority sizes="(max-width:768px) 80vw, 384px" className="object-cover" />
-              </div>
+          <div className="relative mx-auto w-full max-w-[16.5rem] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-sm md:self-center">
+            <div className="absolute -inset-5 rounded-[3rem] bg-brand/35 blur-2xl" aria-hidden />
+            {/* الصورة من الفيديو اللي بعث صاحب المتجر (الكاميرا فاليد) */}
+            <div className="m-float relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-white shadow-2xl ring-4 ring-white/15">
+              <Image src={`${A}/hero.webp`} alt={p.name} fill priority sizes="(max-width:768px) 70vw, 384px" className="object-cover" />
+              <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-sale px-3 py-1 text-xs font-extrabold shadow-lg">
+                <span className="relative flex size-2"><span className="m-ping absolute inset-0 rounded-full bg-white" /><span className="relative size-2 rounded-full bg-white" /></span>LIVE
+              </span>
             </div>
-            <span className="absolute right-0 top-6 flex items-center gap-1.5 rounded-full bg-sale px-3 py-1 text-xs font-extrabold shadow-lg">
-              <span className="relative flex size-2"><span className="m-ping absolute inset-0 rounded-full bg-white" /><span className="relative size-2 rounded-full bg-white" /></span>LIVE
-            </span>
-            <span className="absolute -left-1 top-1/3 rounded-2xl bg-brand px-3 py-2 text-lg font-extrabold shadow-lg">360°</span>
-            <span className="absolute -right-2 bottom-16 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg">🌙 رؤية ليلية</span>
-            <span className="absolute bottom-2 left-4 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg">🎙️ تهدر وتسمع</span>
+            <span className="absolute -left-4 top-1/3 rounded-2xl bg-brand px-3 py-2 text-lg font-extrabold shadow-lg">360°</span>
+            <span className="absolute -right-4 bottom-20 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg">🌙 رؤية ليلية</span>
+            <span className="absolute -bottom-3 left-2 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg">🎙️ تهدر وتسمع</span>
           </div>
 
           <div className="text-center md:col-start-1 md:row-start-2 md:text-right">
@@ -117,7 +126,7 @@ export default async function BulbLanding() {
               <span className="text-4xl font-extrabold md:text-5xl">{price}</span>
               {compare && <>
                 <span className="text-lg text-white/60 line-through">{compare}</span>
-                <span className="rounded-full bg-sale px-3 py-1 text-sm font-extrabold">وفّر {formatPrice(p.compareAtPrice! - p.price)}</span>
+                <span className="rounded-full bg-sale px-3 py-1 text-sm font-extrabold">وفّر {formatPrice(p.compareAtPrice! - unit)}</span>
               </>}
             </div>
             {p.freeShipping && <p className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-ok/20 px-4 py-2 font-extrabold text-emerald-200 ring-1 ring-ok/40">🚚 التوصيل مجاني · لـ 58 ولاية</p>}
@@ -142,7 +151,7 @@ export default async function BulbLanding() {
             <p className="mt-1 text-sm text-muted">راسلنا ونقولولك وقتاش ترجع، ولا نعاونوك تختار منتج آخر.</p>
             <div className="mt-4"><ContactBlock socials={false} compact /></div>
           </div>
-        ) : <OrderForm product={p} wilayas={wilayas} />}
+        ) : <OrderForm product={lpProduct} wilayas={wilayas} lp={SLUG} />}
         <div className="mt-4"><Trust compact /></div>
       </section>
 
@@ -214,6 +223,21 @@ export default async function BulbLanding() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 6ب. الصور من الفيديوهات */}
+      <section className="mx-auto max-w-5xl px-4 pb-14">
+        <h2 className="text-center text-2xl font-extrabold text-navy md:text-3xl">📸 شوفها من قريب</h2>
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {photos.map((ph, k) => (
+            <Reveal key={ph.img} delay={(k % 4) * 90}>
+              <figure className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-line">
+                <div className="relative aspect-[4/5]"><Image src={ph.img} alt={ph.text} fill sizes="(max-width:768px) 50vw, 256px" className="object-cover" /></div>
+                <figcaption className="p-2.5 text-center text-sm font-bold text-navy">{ph.text}</figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
       </section>
 

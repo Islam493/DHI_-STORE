@@ -3,6 +3,7 @@ import { getProduct } from "@/lib/catalog";
 import { getSettings, getWilayas } from "@/lib/settings";
 import { normPhone, validPhone } from "@/lib/checkout";
 import { saveDraft } from "@/lib/abandoned";
+import { landingPrice } from "@/lib/landing-pages";
 
 // الفورميلار يبعث هنا (بلا ما يضغط الزبون) باش ما تضيعش الطلبية إذا خرج
 const hits = new Map<string, number[]>();
@@ -37,8 +38,9 @@ export async function POST(req: Request) {
     const quantity = Math.min(Math.max(parseInt(String(b.quantity)) || 1, 1), 10);
     const method = b.method === "desk" ? "desk" : "home";
     const v = product.variants.find((x) => x.name === b.variant);
-    const unit = v?.price ?? product.price;
-    const offer = !product.variants.length ? (product.offers || []).find((o) => o.qty === quantity) : undefined;
+    const lpPrice = landingPrice(b.lp, product);
+    const unit = lpPrice ?? v?.price ?? product.price;
+    const offer = !product.variants.length && !lpPrice ? (product.offers || []).find((o) => o.qty === quantity) : undefined;
     const w = wilayas.find((x) => x.code === Number(b.wilaya));
     const fee = !w || product.freeShipping ? 0 : (method === "desk" ? w.desk : w.home) ?? 0;
 

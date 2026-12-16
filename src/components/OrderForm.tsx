@@ -39,7 +39,8 @@ const I = {
   chev: "M6 9l6 6 6-6",
 };
 
-export default function OrderForm({ product, wilayas }: { product: Product; wilayas: Wilaya[] }) {
+// lp: صفحة الهبوط (السعر الخاص بيها يتحسب فالسيرفر)
+export default function OrderForm({ product, wilayas, lp }: { product: Product; wilayas: Wilaya[]; lp?: string }) {
   const router = useRouter();
   const [variant, setVariant] = useState(product.variants[0]?.name ?? "");
   const [qty, setQty] = useState(1);
@@ -126,12 +127,12 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
     const phone = val("phone").replace(/[\s.-]/g, "").replace(/^(\+213|00213)/, "0");
     if (!/^0[567]\d{8}$/.test(phone)) return;
     const { variant: v, qty: q, wilaya: wl, method: m, commune: c } = live.current;
-    const body = JSON.stringify({ draft: draft.current, product: product.slug, variant: v, quantity: q, wilaya: wl, method: m, commune: c, name: val("name"), phone, hp: val("dhi_hp_x") });
+    const body = JSON.stringify({ draft: draft.current, product: product.slug, variant: v, quantity: q, wilaya: wl, method: m, commune: c, name: val("name"), phone, hp: val("dhi_hp_x"), lp });
     if (body === sent.current) return;
     sent.current = body;
     if (beacon && navigator.sendBeacon) navigator.sendBeacon("/api/abandoned", new Blob([body], { type: "application/json" }));
     else fetch("/api/abandoned", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => { sent.current = ""; });
-  }, [product.slug]);
+  }, [product.slug, lp]);
   const later = useCallback(() => { clearTimeout(timer.current); timer.current = setTimeout(() => flush(), 2500); }, [flush]);
   useEffect(() => { later(); }, [variant, qty, wilaya, method, commune, later]);
   useEffect(() => {
@@ -181,7 +182,7 @@ export default function OrderForm({ product, wilayas }: { product: Product; wila
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           product: product.slug, variant, quantity: qty, wilaya, method, commune,
-          name, phone, hp: fd.get("dhi_hp_x"), draft: draft.current, ...fbIds(),
+          name, phone, hp: fd.get("dhi_hp_x"), draft: draft.current, lp, ...fbIds(),
         }),
       });
       const data = await res.json();
