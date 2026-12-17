@@ -13,6 +13,19 @@
 - ما نقولوش «خدمت» إذا الأداة ما أكدتش.
 - لا معرّفات النماذج فالـ commits. الـ commits بإسم Claude وفي آخرها سطور الـ attribution.
 
+## خريطة المهارات (إجباري قبل أي خدمة)
+- قبل ما نبداو، **نشغّلو المهارة المناسبة بأداة `Skill`** ونتبعوها (ماشي غير نقراو الوصف)، ونقولو لصاحب المتجر شكون المهارات اللي خدمنا بيهم. هو يقدر يفرض مهارة بـ `/` + اسمها.
+- **سكريبت إعلان / هوك:** `creative-strategy-engine` (الزاوية والألم) ← `hook-writing` + `hook-tactics` ← `marketing-psychology` ← `ad-creative` ولا `ugc-ad-scripts`. نقيّمو الهوكات بـ `ad-hook-analyzer`. فيديوهات جداد للتجربة: `ad-creative-test-plan`.
+- **مونتاج فيديو إعلاني:** `short-form-video` + `video-editing` + `caption-animation` + `shot-composition`.
+- **الصوت بالدارجة:** `algerian-darija-voice` ديما. مراجعة الصوت: `speech-to-text`. المؤثرات: `sound-effects`.
+- **تحليل حملة / مشكل فالإعلانات:** `ad-account-diagnostic` + `ads-tiktok` (تيك توك) ولا `ads-meta` (فيسبوك). الفيديو تعب: `ad-creative-fatigue`. أرقام المنصة ما تتطابقش مع الطلبيات: `ad-attribution-gap`. نكبّرو الميزانية: `paid-media-scaling`.
+- **البيكسل والتتبع:** `conversion-tracking`.
+- **المنافسين:** `reverse-engineer-any-store` + `ad-library-teardown` + `competitor-profiling`.
+- **منتجات رابحة وأفكار:** `winning-product-research` + `usa-to-algeria` + `product-demand-research`.
+- **صفحة هبوط / المتجر يحوّل أكثر:** `cro` + `paid-landing-page-audit` + `copywriting` + `offers`.
+- **البراند والتصميم:** `brand` + `logo-design` + `banner-design`.
+- **فيديو من رابط (يوتيوب…):** `watch`. **بحث معمّق:** `deep-research`.
+
 ## التقنية
 - Next.js 15 (App Router) + React 19 + Tailwind v4 + TypeScript. قاعدة البيانات Supabase (REST بمفتاح السيرفر، RLS). محلياً بلا Supabase: ملفات JSON فـ `data/local-db` (ما تتبعثش لـ git).
 - الاستضافة Vercel: كل push لـ `main` فـ `Islam493/DHI_-STORE` يخرج للموقع وحدو.
@@ -38,6 +51,7 @@
 - **المهارات (147) محفوظين فالمستودع: `.claude/skills/`** ← كل جلسة على المتجر تلقاهم وحدهم. القائمة ومصادرها فـ `skills-lock.json`. مهارتين كتبناهم: `algerian-darija-voice` و `usa-to-algeria`. ما يدخلوش فالموقع (`.vercelignore`، `tsconfig` exclude، eslint ignore، `@source not` فـ globals.css). مهارة جديدة ولا تحديث ← نقراو ملفاتها قبل.
 - **TikTok Ads** ✅ مربوط (الموصّل الرسمي «TikTok for Business»). الحسابات: **DHI ELEL** `7696879790909014037` (USD، هو اللي خدام)، INFOPRO DIGITAL_adv `7703554936743198741` (USD، واقف من 4 نوفمبر)، ECOMRETAIL_adv `7685785855876825104` (EUR، واقف من 31 أكتوبر). كاين موصّل شخصي «tik tok» برابط غالط (business-apltiktok.com) لازم يتنحى.
   - بيكسل TikTok «CAMPIX2» `DAL7NVJC77U2FG646I20`: **مشارك، ماهوش ملكو**. الموقع يبعثلو رقم الزبون مشفّر (`ttq.identify`، «dhi-tth» فـ localStorage = SHA-256 تاع +213…). first-party cookies مطفية. فيه قاعدة قديمة SHOPPING على صفحة شوبيفاي `/pages/شكرا-لطلبك` (ما بقاتش).
+  - **ديما Placement = TikTok برك، بلا Pangle.** 16 ديسمبر: «cam lense x1 JT» (ECOMRETAIL) بأماكن تلقائية ← Pangle جاب 3,097 كليك (CTR 43%) و0 طلبيات، ودخّل آلاف الزيارات المزيّفة لبيكسل فيسبوك (22:00–01:00).
   - **25 نوفمبر: كل حملات تيك توك موقفين** (DHI ELEL كانو موقفين من قبل؛ وقّفت 4 فـ INFOPRO بموافقتو: «اي وقف كلش، نعاودو من الاول دقة دقة»). الخطة: نعاودو نبنيو من الصفر، حملة وحدة، 3-5 فيديوهات، كاميرا X2 LENS.
   - **26 نوفمبر: حملة جديدة (واقفة، تستنى موافقتو + رصيد):** Smart+ Web «OKAM 4G SOLAIRE - 26 NOV» `1882918772565266`، 40$/نهار (CBO)، مجموعة «RJAL 25-54 DZ - ACHAT» `1882918814523570` (رجال 25–54، الجزاير، TikTok، شراء SHOPPING، بيكسل CAMPIX2)، إعلان `1882918838667730` فيه زوج فيديوهات (مع الترجمة والسعر + الأصلي)، بلا موسيقى أوتوماتيك. الفيديوهات مستضافين فـ `public/ads/videos/`. من الداتا: رجال 25–34 = 1.41$/طلبية، 35–44 = 1.64$.
   - فيسبوك: حملة وحدة شاعلة «CAM JT CLAIR X2» (`120251490032700089`، 10$ فـ 7 أيام) — ما تمسّتش، نستناو رأيو.
