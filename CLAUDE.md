@@ -14,7 +14,7 @@
 - لا معرّفات النماذج فالـ commits. الـ commits بإسم Claude وفي آخرها سطور الـ attribution.
 
 ## خريطة المهارات (إجباري قبل أي خدمة)
-- قبل ما نبداو، **نشغّلو المهارة المناسبة بأداة `Skill`** ونتبعوها (ماشي غير نقراو الوصف)، ونقولو لصاحب المتجر شكون المهارات اللي خدمنا بيهم. هو يقدر يفرض مهارة بـ `/` + اسمها.
+- قبل ما نبداو، **نشغّلو المهارة المناسبة بأداة `Skill`** ونتبعوها (ماشي غير نقراو الوصف)، ونقولو لصاحب المتجر شكون المهارات اللي خدمنا بيهم. **نختاروها وحدنا فكل رسالة، بلا ما يسمّيها** (طلبو صراحة؛ hook فـ `.claude/settings.json` يفكّرنا). هو يقدر يفرض مهارة بـ `/` + اسمها.
 - **سكريبت إعلان / هوك:** `creative-strategy-engine` (الزاوية والألم) ← `hook-writing` + `hook-tactics` ← `marketing-psychology` ← `ad-creative` ولا `ugc-ad-scripts`. نقيّمو الهوكات بـ `ad-hook-analyzer`. فيديوهات جداد للتجربة: `ad-creative-test-plan`.
 - **مونتاج فيديو إعلاني:** `short-form-video` + `video-editing` + `caption-animation` + `shot-composition`.
 - **الصوت بالدارجة:** `algerian-darija-voice` ديما. مراجعة الصوت: `speech-to-text`. المؤثرات: `sound-effects`.
