@@ -5,9 +5,9 @@ import { discountPercent, isOut, type Product } from "@/lib/catalog";
 import { landingFor } from "@/lib/landing-pages";
 
 export default function ProductCard({ p: base, priority = false }: { p: Product; priority?: boolean }) {
-  // إذا عندو صفحة هبوط: الكارطة تودّي ليها وتبيّن سعرها (بلا سعر مشطوب أقل منو)
+  // إذا عندو صفحة هبوط: الكارطة تودّي ليها وتبيّن سعرها (والسعر المشطوب تاعها إذا كاين)
   const lp = landingFor(base.slug, base.variants);
-  const p = lp ? { ...base, price: lp.price, compareAtPrice: base.compareAtPrice && base.compareAtPrice > lp.price ? base.compareAtPrice : null } : base;
+  const p = lp ? { ...base, price: lp.price, compareAtPrice: lp.compareAt } : base;
   const off = discountPercent(p);
   return (
     <Link href={lp ? lp.href : `/products/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-lg">

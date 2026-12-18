@@ -13,12 +13,12 @@ import Trust from "@/components/Trust";
 import ViewTracker from "@/components/ViewTracker";
 import { getProduct, isLow, isOut, type Product } from "@/lib/catalog";
 import { formatPrice } from "@/lib/config";
-import { landingPrice } from "@/lib/landing-pages";
+import { landingCompareAt, landingPrice } from "@/lib/landing-pages";
 import { getSettings, getWilayas } from "@/lib/settings";
 import { getReviews } from "@/lib/reviews";
 
 // صفحة هبوط خاصة بكاميرا اللمبة (للإعلانات): الزاوية «دارك في صبعك 👆» كيما الإعلان.
-// المنتج والمخزون من اللوحة (bulb-camera-360)، بصح السعر خاص بهاذ الصفحة (5,900 فـ landing-pages.ts، يتحسب فالسيرفر).
+// المنتج والمخزون من اللوحة (bulb-camera-360)، بصح السعر خاص بهاذ الصفحة (5,800 فـ landing-pages.ts، يتحسب فالسيرفر).
 // كل الصور والفيديو (بلا صوت) من الفيديوهات اللي بعث صاحب المتجر: public/lp/bulb-camera-360/
 const SLUG = "bulb-camera-360";
 const A = "/lp/bulb-camera-360";
@@ -81,7 +81,7 @@ export default async function BulbLanding() {
   const out = isOut(p);
   // السعر تاع الصفحة (نفسو اللي يتحسب فالطلبية)، بلا سعر مشطوب وبلا عروض
   const unit = landingPrice(SLUG, p) ?? p.price;
-  const before = p.compareAtPrice && p.compareAtPrice > unit ? p.compareAtPrice : null;
+  const before = landingCompareAt(SLUG);
   const lpProduct: Product = { ...p, price: unit, compareAtPrice: before, offers: [], images: [`${A}/hero.webp`, ...p.images] };
   const price = formatPrice(unit);
   const compare = before ? formatPrice(before) : undefined;
@@ -125,7 +125,7 @@ export default async function BulbLanding() {
               <span className="text-4xl font-extrabold md:text-5xl">{price}</span>
               {compare && <>
                 <span className="text-lg text-white/60 line-through">{compare}</span>
-                <span className="rounded-full bg-sale px-3 py-1 text-sm font-extrabold">وفّر {formatPrice(p.compareAtPrice! - unit)}</span>
+                <span className="rounded-full bg-sale px-3 py-1 text-sm font-extrabold">وفّر {formatPrice(before! - unit)}</span>
               </>}
             </div>
             {p.freeShipping && <p className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-ok/20 px-4 py-2 font-extrabold text-emerald-200 ring-1 ring-ok/40">🚚 التوصيل مجاني · لـ 58 ولاية</p>}

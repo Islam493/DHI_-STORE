@@ -192,7 +192,7 @@ export type SortKey = "featured" | "price-asc" | "price-desc" | "discount";
 export function sortProducts(list: Product[], sort: SortKey) {
   const l = [...list];
   // السعر اللي يبان فالكارطة (صفحة الهبوط إذا كاينة)
-  const shown = (p: Product) => { const lp = landingFor(p.slug, p.variants); return lp ? { price: lp.price, compareAtPrice: p.compareAtPrice && p.compareAtPrice > lp.price ? p.compareAtPrice : null } : p; };
+  const shown = (p: Product) => { const lp = landingFor(p.slug, p.variants); return lp ? { price: lp.price, compareAtPrice: lp.compareAt } : p; };
   if (sort === "price-asc") l.sort((a, b) => shown(a).price - shown(b).price);
   if (sort === "price-desc") l.sort((a, b) => shown(b).price - shown(a).price);
   if (sort === "discount") l.sort((a, b) => discountPercent(shown(b)) - discountPercent(shown(a)));
