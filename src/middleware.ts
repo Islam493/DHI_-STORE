@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_COOKIE, readSession } from "@/lib/auth";
 import shopify from "@/data/shopify-redirects.json";
-import { landingFor } from "@/lib/landing-pages";
+import { landingFor, oldPageFor } from "@/lib/landing-pages";
 
 // روابط شوبيفاي القدام (الإعلانات، البوستات، جوجل) → الصفحة الصحيحة فالمتجر الجديد
 const OLD = new Map(Object.entries(shopify as Record<string, string>).map(([k, v]) => [k.normalize("NFC").toLowerCase(), v]));
@@ -10,6 +10,14 @@ const oldProduct = (handle: string) => OLD.get(decode(handle).normalize("NFC").t
 
 function legacy(req: NextRequest) {
   const parts = req.nextUrl.pathname.split("/").filter(Boolean);
+  // صفحة هبوط مطفية: نفس الرابط /lp/… (تاع الإعلانات) يورّي صفحة المنتج العادية، بلا تحويل، مع utm
+  if (parts[0] === "lp") {
+    const page = parts[1] ? oldPageFor(decode(parts[1])) : null;
+    if (!page) return NextResponse.next();
+    const url = req.nextUrl.clone();
+    url.pathname = page;
+    return NextResponse.rewrite(url);
+  }
   const to = (path: string, status = 301) => {
     const url = req.nextUrl.clone();
     url.pathname = path;
@@ -46,5 +54,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*", "/products/:path*", "/collections/:path*", "/pages/:path*", "/policies/:path*", "/cart", "/cart/:path*", "/account/:path*", "/checkouts/:path*", "/checkout"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/lp/:path*", "/products/:path*", "/collections/:path*", "/pages/:path*", "/policies/:path*", "/cart", "/cart/:path*", "/account/:path*", "/checkouts/:path*", "/checkout"],
 };
