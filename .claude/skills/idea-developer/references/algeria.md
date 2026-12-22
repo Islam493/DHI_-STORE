@@ -1,6 +1,6 @@
 # Algeria: facts to start from
 
-Collected in December 2026. Prices, rates, rules and API access change; re-check whatever the decision rests on. "Vendor" means a company with something to sell wrote it. "Code" means read in a public package, not in official documentation, and not tested on a live account.
+Collected in December 2026. Prices, rates, rules and API access change; re-check whatever the decision rests on. "Vendor" means a company with something to sell wrote it. "Code" means read in a public package, not in official documentation. Nothing here was tested on a live account.
 
 ## Money
 
@@ -12,14 +12,15 @@ Collected in December 2026. Prices, rates, rules and API access change; re-check
 ## Couriers
 
 - Many couriers run on the same platform, EcoTrack, each on its own subdomain; one public package lists 82 of 101 couriers on it (code, `dzship`). One integration can cover many companies.
-- EcoTrack can report where the parcel's money is, not only that it was delivered: with the driver, with the company, ready to collect, paid (code, `@mostajs/ecotrack`: `livre_non_encaisse`, `encaisse_non_paye`, `paiements_prets`, `paye_et_archive`; 50 requests a minute). Yalidine and Guepex have a payment status too (code, `yalidine`).
+- EcoTrack reports where the parcel's money is, not only that it was delivered ([official docs](https://documenter.getpostman.com/view/14517169/Tz5je15g)): `livre_non_encaisse` with the driver, `encaisse_non_paye` with the company, `paiements_prets` ready to collect, `paye_et_archive` paid (`GET get/orders/status`, up to 100 parcels a call). `get/orders` adds the amount, the delivery and return fees and a payment id, but leaves out archived orders. `get/fees` returns the account's own rates. Limit: 50 requests a minute.
+- Yalidine and Guepex have a payment status too (code, `yalidine`).
 - Popular courier packages flatten all of these to "delivered", so products built on them do not see late payouts.
 
 ## Ads
 
-- Meta: managing other people's ad accounts from an app needs Advanced Access, business verification and app review ([Meta docs](https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization)). Without an app, a client can add your business portfolio as a **partner** on their ad account, keep ownership, and remove it any time ([guide](https://www.leadsie.com/blog/give-meta-business-portfolio-access)). Good enough for a first group of clients.
+- Meta: managing other people's ad accounts from an app needs Advanced Access, [business verification](https://developers.facebook.com/documentation/development/release/business-verification) and app review; the higher rate limits also ask for 500 API calls in 15 days with under 15% errors, and the default tier is "for development only" ([Meta docs](https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization)). Without an app, a client can add your business portfolio as a **partner** on their ad account, keep ownership, and remove it any time ([guide](https://www.leadsie.com/blog/give-meta-business-portfolio-access)). Good enough for a first group of clients.
 - TikTok has an official connection for AI agents that can create campaigns; authorization lasts 30 days ([TikTok](https://business-api.tiktok.com/portal/docs/tiktok-ads-mcp-server/v1.3)).
-- Snapchat's official connection was read-only when it launched in August 2026 ([MediaPost](https://www.mediapost.com/publications/article/417048/)).
+- Snapchat's official connection for AI agents is read-only and open only to the agents Snap has registered ([Snap](https://developers.snap.com/marketing-api/Ads-MCP/connect-an-agent)). Its ordinary Ads API can create campaigns ([Snap](https://developers.snap.com/marketing-api/Ads-API/introduction)).
 - The platforms are building their own assistants. What they cannot see is the delivered and paid order, the stock, and the cash held by the courier.
 
 ## Law and payment
@@ -32,3 +33,4 @@ Collected in December 2026. Prices, rates, rules and API access change; re-check
 
 - First contact is Facebook, TikTok, WhatsApp and phone. Short voice notes in Darija work better than long pages for beginners.
 - Direct quotes from Algerian customers are hard to find with a search engine: most of the talk is in closed groups and comments. Plan ten conversations early.
+- Algerian merchants' reviews of Shopify apps: 15 found, 10 with text, 6 of those about how fast support answers. One says they pay $349 for the top plan of an order-form app, without saying per month or per year ([review](https://apps.shopify.com/reviews/2127401)). Support on WhatsApp is part of the product.

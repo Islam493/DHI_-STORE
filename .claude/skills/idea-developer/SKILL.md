@@ -14,6 +14,7 @@ Turn "I have an idea" into something the user can decide on: what people really 
 - **"Not found" is not "does not exist".** Say what you searched and that you did not find it. A gap you believe in gets the hardest search, because you want it to be true.
 - **Vendors are not customers.** A company's blog saying a problem is huge is an advert. Label it.
 - **Numbers come from the script or from a source**, never from a feeling. Mark guesses as guesses.
+- **Open a link before citing it**, and never write one from memory. A documentation address recalled that way turned out to belong to a spam page.
 
 Keep running notes in the scratchpad: idea card, evidence table, rival table, links. Research runs long, and links that live only in the conversation get lost.
 
@@ -34,7 +35,7 @@ Ask only if two readings lead to different products. Otherwise pick one, say whi
 
 Look in Algeria and in at least five other countries, in the local language. Read `references/problem-hunting.md` for where to look, search patterns and the evidence grades.
 
-One row per claim: problem, exact words, who says it (customer, official, press, vendor), country, date, link. Then rank by how often it appears, what it costs, and who says it. If no customer is quoted anywhere, write that at the top of the findings: it means the first test must be conversations.
+One row per claim: problem, exact words, who says it (customer, official, press, vendor), country, date, link. Then rank by how often it appears, what it costs, and who says it. If no customer is quoted anywhere, write that at the top of the findings: it means the first test must be conversations. For merchants' tools, `scripts/app_reviews.py` collects reviews with the store, country, date and link.
 
 The same pain in several countries with different words is the best sign you will get from a desk. A pain that only software vendors describe is the weakest.
 
@@ -46,8 +47,11 @@ Then the attack. For every gap you believe in:
 
 1. Describe the function in plain words, not in your product's name.
 2. Search it in the local language, in French or English, and as a developer would name it.
-3. Look where new tools appear first: ad libraries, app stores, changelogs, GitHub, package registries.
-4. If anything claims it, the gap is gone or narrower. Rewrite it and attack again.
+3. Look where new tools appear first: ad libraries, app stores, changelogs, GitHub, package registries. Inside a marketplace, search local names (carriers, cities, payment brands), not only the function: a direct local rival that a dozen web searches missed showed up on the first one of these.
+4. Open the closest rival's own site and search every page in its sitemap for the words of your gap, in each language it uses. Read its blog too: a problem a rival explains well is one it can build for next.
+5. If anything claims it, the gap is gone or narrower. Rewrite it and attack again.
+
+Check the price of the function abroad as well. When someone gives it away free, it cannot be what the user charges for.
 
 Show the result as one table: rivals in rows, functions in columns, each cell "says yes", "partly" or "not found". Under it: these are claims seen on a date, not tests.
 

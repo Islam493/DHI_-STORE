@@ -12,6 +12,8 @@
 
 A problem is "supported" with two or more A, B or C from different places. With D only, call it a signal and plan conversations.
 
+Reviews need care: five-star ones posted in one burst are usually asked for by the seller, and unhappy ones cluster around billing and support. Read both ends. What people praise tells you what they were missing.
+
 Keep the exact words. A phrase customers repeat is worth more than your summary of it: it becomes the headline, the ad and the search term.
 
 ## Where to look
@@ -19,6 +21,7 @@ Keep the exact words. A phrase customers repeat is worth more than your summary 
 | Place | What it is good for |
 |---|---|
 | Low-star reviews of rivals (app stores, Trustpilot, G2, Capterra) | What existing tools get wrong |
+| Reviews in the Shopify App Store | Merchants' words with store name, country and date; `scripts/app_reviews.py` filters by country and word |
 | Facebook groups, YouTube and TikTok comments | How people really talk; the main source in the Maghreb |
 | Forums and Reddit | Long, honest stories, mostly in English |
 | Ad libraries | What rivals pay to say, and for how long |
