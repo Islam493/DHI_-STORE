@@ -16,7 +16,9 @@
 ## خريطة المهارات (إجباري قبل أي خدمة)
 - قبل ما نبداو، **نشغّلو المهارة المناسبة بأداة `Skill`** ونتبعوها (ماشي غير نقراو الوصف)، ونقولو لصاحب المتجر شكون المهارات اللي خدمنا بيهم. **نختاروها وحدنا فكل رسالة، بلا ما يسمّيها** (طلبو صراحة؛ hook فـ `.claude/settings.json` يفكّرنا). هو يقدر يفرض مهارة بـ `/` + اسمها.
 - **سكريبت إعلان / هوك:** `creative-strategy-engine` (الزاوية والألم) ← `hook-writing` + `hook-tactics` ← `marketing-psychology` ← `ad-creative` ولا `ugc-ad-scripts`. نقيّمو الهوكات بـ `ad-hook-analyzer`. فيديوهات جداد للتجربة: `ad-creative-test-plan`.
-- **مونتاج فيديو إعلاني:** `short-form-video` + `video-editing` + `caption-animation` + `shot-composition`.
+- **مونتاج فيديو إعلاني:** `short-form-video` + `video-editing` + `caption-animation` + `shot-composition`. لقطات منتج حقيقية ← إعلان: `ecommerce-video-edit` (أحسن لحظة فالثانية 0، هوك مكتوب، بلا سكتات، CTA واحد، -14 LUFS، ملف لكل هوك). تنظيف هدرة/talking head: `edit-footage-with-code` (القص غير فالسكتة، خطة قص قبل، فحص بالأرقام والصور). ستيلات الكتابة: `caption-styles` (17 ستيل بالأرقام). القطعات والانتقالات والعناوين والـ CTA: `varg-video-edit-library` (عائلة انتقال وحدة فالفيديو، أغلب الوصلات قص عادي). أوامر ffmpeg للريلز: `short-form-ffmpeg-cookbook`. نسخ كثيرة من قالب واحد (متغيّر واحد فكل نسخة): `ad-creative-video`.
+- **خطة تجربة الإعلانات (شحال من فيديو، واش نبدّلو، وقتاش نوقفو ولا نزيدو):** `ad-creative-testing` (النسخ لازم يكونو أفكار مختلفة، ماشي غير نص ولا لون) + `ad-creative-test-plan`.
+- **الزاوية والعرض (علاش ما يبيعش، نتميّزو على المنافسين):** `positioning-angles` + `offers` + `creative-strategy-engine`.
 - **الصوت بالدارجة:** `algerian-darija-voice` ديما. مراجعة الصوت: `speech-to-text`. المؤثرات: `sound-effects`.
 - **تحليل حملة / مشكل فالإعلانات:** `ad-account-diagnostic` + `ads-tiktok` (تيك توك) ولا `ads-meta` (فيسبوك). الفيديو تعب: `ad-creative-fatigue`. أرقام المنصة ما تتطابقش مع الطلبيات: `ad-attribution-gap`. نكبّرو الميزانية: `paid-media-scaling`.
 - **البيكسل والتتبع:** `conversion-tracking`.
@@ -48,7 +50,7 @@
 ## الأدوات المربوطة
 - **Meta Ads**: حساب المتجر `707420317801133` (بيزنس H&I marketing)، صفحة «DHI electronics»، انستغرام `@dhi_electronics`.
 - Canva، Ad Library، مهارات التسويق.
-- **المهارات (147) محفوظين فالمستودع: `.claude/skills/`** ← كل جلسة على المتجر تلقاهم وحدهم. القائمة ومصادرها فـ `skills-lock.json`. مهارتين كتبناهم: `algerian-darija-voice` و `usa-to-algeria`. ما يدخلوش فالموقع (`.vercelignore`، `tsconfig` exclude، eslint ignore، `@source not` فـ globals.css). مهارة جديدة ولا تحديث ← نقراو ملفاتها قبل.
+- **المهارات (155) محفوظين فالمستودع: `.claude/skills/`** ← كل جلسة على المتجر تلقاهم وحدهم. القائمة ومصادرها فـ `skills-lock.json`. مهارتين كتبناهم: `algerian-darija-voice` و `usa-to-algeria`. ما يدخلوش فالموقع (`.vercelignore`، `tsconfig` exclude، eslint ignore، `@source not` فـ globals.css). مهارة جديدة ولا تحديث ← نقراو ملفاتها قبل.
 - **TikTok Ads** ✅ مربوط (الموصّل الرسمي «TikTok for Business»). الحسابات: **DHI ELEL** `7696879790909014037` (USD، هو اللي خدام)، INFOPRO DIGITAL_adv `7703554936743198741` (USD، واقف من 4 نوفمبر)، ECOMRETAIL_adv `7685785855876825104` (EUR، واقف من 31 أكتوبر). كاين موصّل شخصي «tik tok» برابط غالط (business-apltiktok.com) لازم يتنحى.
   - بيكسل TikTok «CAMPIX2» `DAL7NVJC77U2FG646I20`: **مشارك، ماهوش ملكو**. الموقع يبعثلو رقم الزبون مشفّر (`ttq.identify`، «dhi-tth» فـ localStorage = SHA-256 تاع +213…). first-party cookies مطفية. فيه قاعدة قديمة SHOPPING على صفحة شوبيفاي `/pages/شكرا-لطلبك` (ما بقاتش).
   - **ديما Placement = TikTok برك، بلا Pangle.** 16 ديسمبر: «cam lense x1 JT» (ECOMRETAIL) بأماكن تلقائية ← Pangle جاب 3,097 كليك (CTR 43%) و0 طلبيات، ودخّل آلاف الزيارات المزيّفة لبيكسل فيسبوك (22:00–01:00).

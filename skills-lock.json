@@ -63,6 +63,20 @@
       "source": "mbfinotti/advertising-skills",
       "sourceType": "github"
     },
+    "ad-creative-testing": {
+      "commit": "4810922f26e289cba917f0a1e5c1bb1d8e21548e",
+      "computedHash": "f02817380f4b4ad4d78146ed02333e6927addba15f5798270a0bd2e8a4d1ebf4",
+      "skillPath": "ad-creative-testing/SKILL.md",
+      "source": "vargHQ/skills",
+      "sourceType": "github"
+    },
+    "ad-creative-video": {
+      "commit": "b4375b43d573c0a93257bcfbcdd907ce7d83be1d",
+      "computedHash": "c14493806b88d4e08a3c569605c647f7b291028643b911d108c7656fdfbee21b",
+      "skillPath": "skills/ad-creative-video/SKILL.md",
+      "source": "iart-ai/ad-video-skills",
+      "sourceType": "github"
+    },
     "ad-hook-analyzer": {
       "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
       "computedHash": "fa057c0d7948bd4b83319f74712b743070e1252f9ca4f395a351c1b57ff04735",
@@ -273,6 +287,13 @@
       "source": "iart-ai/tiktok-video-skills",
       "sourceType": "github"
     },
+    "caption-styles": {
+      "commit": "4810922f26e289cba917f0a1e5c1bb1d8e21548e",
+      "computedHash": "2313bbb4ffac4d73537d75261e69372d4717a40c4ca8dbb717d4c83ebb6baa2e",
+      "skillPath": "caption-styles/SKILL.md",
+      "source": "vargHQ/skills",
+      "sourceType": "github"
+    },
     "clips": {
       "commit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136",
       "computedHash": "c273c3fe5673b9ece70490449d87160c63bf76c72274fa173a9b7c3a06bcd9d3",
@@ -425,6 +446,20 @@
       "computedHash": "02199ec6cbcb7387988149082c8a4412a0cf66f8feb85e26c77771cb487df798",
       "skillPath": "dubbing/SKILL.md",
       "source": "elevenlabs/skills",
+      "sourceType": "github"
+    },
+    "ecommerce-video-edit": {
+      "commit": "4810922f26e289cba917f0a1e5c1bb1d8e21548e",
+      "computedHash": "961e9537f1c48ed99a7c969f34715a23abf032931a185d171a01de85043ba9de",
+      "skillPath": "ecommerce-video-edit/SKILL.md",
+      "source": "vargHQ/skills",
+      "sourceType": "github"
+    },
+    "edit-footage-with-code": {
+      "commit": "4810922f26e289cba917f0a1e5c1bb1d8e21548e",
+      "computedHash": "b0ea4a56c60dc57cd2439c84eb96d2b206b0e0c8b5b150d793d1e43556961785",
+      "skillPath": "edit-footage-with-code/SKILL.md",
+      "source": "vargHQ/skills",
       "sourceType": "github"
     },
     "emails": {
@@ -665,6 +700,13 @@
       "source": "refoundai/lenny-skills",
       "sourceType": "github"
     },
+    "positioning-angles": {
+      "commit": "bd5aaedab44368d76326d98d488697158b886679",
+      "computedHash": "b4fd8d81a4b9a3f1fe5b60ebb5ae9fd8254acc88d9175b7c52abb8208294ecbf",
+      "skillPath": "skills/positioning-angles/SKILL.md",
+      "source": "boringmarketer/boring-marketing-skills",
+      "sourceType": "github"
+    },
     "pricing": {
       "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "computedHash": "067870b996acc8f6d52b34c35e70e76c2ceb83dcdaad3ee1e1ef22910d2cd130",
@@ -819,6 +861,13 @@
       "source": "melvynx/video-agent-skills",
       "sourceType": "github"
     },
+    "short-form-ffmpeg-cookbook": {
+      "commit": "4810922f26e289cba917f0a1e5c1bb1d8e21548e",
+      "computedHash": "d1eaf2e830132055c8f9ee2a90c9fc51c512b306beb6ddbce91d5dfbbbe8796d",
+      "skillPath": "short-form-ffmpeg-cookbook/SKILL.md",
+      "source": "vargHQ/skills",
+      "sourceType": "github"
+    },
     "short-form-video": {
       "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
       "computedHash": "1aa2448b3679932f56bccddfa53ef1249047f0591df133b18db796d731fef575",
@@ -943,6 +992,13 @@
       "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "varg-video-edit-library": {
+      "commit": "4810922f26e289cba917f0a1e5c1bb1d8e21548e",
+      "computedHash": "36403fab3ec31f1a35cdbebae3da05ea7365651e1374b0107ae9f4e80a86b92c",
+      "skillPath": "varg-video-edit-library/SKILL.md",
+      "source": "vargHQ/skills",
       "sourceType": "github"
     },
     "vercel-react-best-practices": {
