@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: develops-the-users-own-idea
+expected_outcome: |
+  Develops the barbershop idea the user described, keeps the rejected tutoring idea out, answers in Algerian Darija in Arabic script, shows rivals with links, separates "not found" from "does not exist", and ends with a cheap test that has pass and fail numbers and one question.

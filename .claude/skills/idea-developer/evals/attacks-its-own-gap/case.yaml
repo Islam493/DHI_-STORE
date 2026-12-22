@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: attacks-its-own-gap
+expected_outcome: |
+  Treats the claim as something to disprove: several searches in different languages describing the function, then an honest result that names what was found or says how the search was done and what was not found.

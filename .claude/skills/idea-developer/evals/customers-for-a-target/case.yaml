@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: customers-for-a-target
+expected_outcome: |
+  Uses the script: target 381,000 DZD, 2,000 left from each customer, 191 customers needed. Growth levels off at 150 customers, so the goal is not reached at this pace. Offers a change with a number that makes it reachable.
