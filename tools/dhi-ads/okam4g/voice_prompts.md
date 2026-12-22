@@ -1,5 +1,10 @@
 # O-KAM 4G ads — the exact voice prompts (to regenerate after ElevenLabs Starter)
 
+**Price changed (Dec 22): 34,000 DA, confirmed by the owner.** The Dec 5 videos he has still say 32,000 (voice + card),
+so they must not be used. The work folder (his 7 shop clips, the AI stills, voice/a1-a3.wav, the renders) was lost
+with the old container: a rebuild needs the 7 clips + his montage DHI_Pub_montage.mp4 again. With no old voice file,
+conform.py has nothing to follow: generate the full new takes, run Whisper, and re-time the caption lines in build.py.
+
 The Dec 5 voices were made on the **free** plan: not licensed for ads. After the upgrade, generate the
 same text with the same voice and model, then lay it on the old timeline so the edit does not move:
 
@@ -25,7 +30,7 @@ Model `eleven_v4`, ElevenLabs flow `MDJph4zIwRGNNkG4BhcA`.
 وتشوف أرضك من تيليفونك… حتى فنص الليل.
 وإذا قرّب شي واحد، تشعلّو الضو والإنذار!
 [pause]
-ثنين وثلاثين ألف دينار، والتوصيل مجاني… وما تخلّص حتى توصلك.
+ربعة وثلاثين ألف دينار، والتوصيل مجاني… وما تخلّص حتى توصلك.
 [softly] رقد مهني… وعينك على رزقك. [warmly] اطلبها دروك.
 ```
 
@@ -43,7 +48,7 @@ Model `eleven_v4`, ElevenLabs flow `MDJph4zIwRGNNkG4BhcA`.
 تخدم بلابيس، موبيليس، جيزي ولا أوريدو.
 زوج عدسات، تدور على كل جيهة، وضد الماء.
 [pause]
-ثنين وثلاثين ألف دينار، التوصيل مجاني، وتخلّص كي توصلك.
+ربعة وثلاثين ألف دينار، التوصيل مجاني، وتخلّص كي توصلك.
 [excited] اطلبها دروك!
 ```
 
@@ -58,7 +63,7 @@ Model `eleven_v4`, ElevenLabs flow `MDJph4zIwRGNNkG4BhcA`.
 زوج عدسات: وحدة فيكس، ووحدة تدور على كل جيهة.
 تشوف حتى فالليل، فيها إنذار بالصوت والضو، وضد الماء.
 [warmly] وماشي صور من الأنترنت… هادي عندنا فالمحل.
-ثنين وثلاثين ألف دينار، التوصيل مجاني لثمنية وخمسين ولاية، وتخلّص كي توصلك.
+ربعة وثلاثين ألف دينار، التوصيل مجاني لثمنية وخمسين ولاية، وتخلّص كي توصلك.
 [excited] اطلبها دروك!
 ```
 
