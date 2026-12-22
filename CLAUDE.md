@@ -26,6 +26,8 @@
 - **منتجات رابحة وأفكار:** `winning-product-research` + `usa-to-algeria` + `product-demand-research`.
 - **صفحة هبوط / المتجر يحوّل أكثر:** `cro` + `paid-landing-page-audit` + `copywriting` + `offers`.
 - **البراند والتصميم:** `brand` + `logo-design` + `banner-design`.
+- **نبنيو تطبيق (تصميم premium):** `ui-research` (كيفاش يديروها أحسن التطبيقات) ← `apple-design` + `mobile-native` (تطبيق ويب/PWA يبان كي الأصلي) + `ui-ux-pro-max`. تطبيق App Store/Google Play: `expo-overview` (يوجّه) ← `expo-project-structure` + `expo-router` + `expo-design-system` + `expo-native-ui` ← النشر `eas-app-stores`. البيع داخل التطبيق: `monetization-strategy` + `onboarding-optimization` + `paywall-optimization`.
+- **فكرة تطبيق / منافسين تطبيقات:** `usa-to-algeria` + `evaluating-startup-ideas` + `idea-validation` + `product-demand-research`؛ تطبيق فالستور: `competitor-analysis`.
 - **فيديو من رابط (يوتيوب…):** `watch`. **بحث معمّق:** `deep-research`.
 
 ## التقنية
@@ -50,7 +52,7 @@
 ## الأدوات المربوطة
 - **Meta Ads**: حساب المتجر `707420317801133` (بيزنس H&I marketing)، صفحة «DHI electronics»، انستغرام `@dhi_electronics`.
 - Canva، Ad Library، مهارات التسويق.
-- **المهارات (155) محفوظين فالمستودع: `.claude/skills/`** ← كل جلسة على المتجر تلقاهم وحدهم. القائمة ومصادرها فـ `skills-lock.json`. مهارتين كتبناهم: `algerian-darija-voice` و `usa-to-algeria`. ما يدخلوش فالموقع (`.vercelignore`، `tsconfig` exclude، eslint ignore، `@source not` فـ globals.css). مهارة جديدة ولا تحديث ← نقراو ملفاتها قبل.
+- **المهارات (168) محفوظين فالمستودع: `.claude/skills/`** ← كل جلسة على المتجر تلقاهم وحدهم. القائمة ومصادرها فـ `skills-lock.json`. مهارتين كتبناهم: `algerian-darija-voice` و `usa-to-algeria`. ما يدخلوش فالموقع (`.vercelignore`، `tsconfig` exclude، eslint ignore، `@source not` فـ globals.css). مهارة جديدة ولا تحديث ← نقراو ملفاتها قبل.
 - **TikTok Ads** ✅ مربوط (الموصّل الرسمي «TikTok for Business»). الحسابات: **DHI ELEL** `7696879790909014037` (USD، هو اللي خدام)، INFOPRO DIGITAL_adv `7703554936743198741` (USD، واقف من 4 نوفمبر)، ECOMRETAIL_adv `7685785855876825104` (EUR، واقف من 31 أكتوبر). كاين موصّل شخصي «tik tok» برابط غالط (business-apltiktok.com) لازم يتنحى.
   - بيكسل TikTok «CAMPIX2» `DAL7NVJC77U2FG646I20`: **مشارك، ماهوش ملكو**. الموقع يبعثلو رقم الزبون مشفّر (`ttq.identify`، «dhi-tth» فـ localStorage = SHA-256 تاع +213…). first-party cookies مطفية. فيه قاعدة قديمة SHOPPING على صفحة شوبيفاي `/pages/شكرا-لطلبك` (ما بقاتش).
   - **ديما Placement = TikTok برك، بلا Pangle.** 16 ديسمبر: «cam lense x1 JT» (ECOMRETAIL) بأماكن تلقائية ← Pangle جاب 3,097 كليك (CTR 43%) و0 طلبيات، ودخّل آلاف الزيارات المزيّفة لبيكسل فيسبوك (22:00–01:00).
@@ -68,6 +70,12 @@
 3. TikTok (Events API، تقارير، نشر).
 4. المساعد البيّاع بالدارجة + SMS احتياطي.
 5. تقارير يومية/أسبوعية/شهرية + تقرير المنافسين.
+
+## فكرة التطبيق (22 ديسمبر، الهدف 3000$/شهر، تستنى قرارو)
+- **مشبّعين، ما ندخلوهمش:** تسيير طلبيات COD (EcoManager 4,500–24,500 دج، Octomatic 10 دج/طلبية، Ayor، DZBuild، Foorweb)، روبوت الرسائل (من 990 دج SmartyAI، Chom 4,900)، حساب الربح مع Meta/TikTok (NexaCOD من ~9$). تعلّم الدارجة للجالية (10€/شهر، منافسين صغار، الدفع من Apple للجزائر ما تأكدش) = خطة ب.
+- **الاقتراح:** «إعلانك جاهز»: التاجر يصوّر بالتيليفون بقائمة لقطات ← 3 نسخ بهوكات بالدارجة + صوت + كتابة + السعر. نبداو **خدمة بيدّينا** بـ `tools/dhi-motion` + `dhi-voice` قبل ما نكتبو كود. الدليل برّا: Arcads ~10–20M$ ARR (المصادر ما تتفقش). منافسين محليين: Voice213، Landixo، Symplysis (يولّدو بالـ AI)؛ المونتاج اليدوي 2,500–9,000 دج. الفرق: لقطات حقيقية + أرقام إعلانات DHI (راجل يهدر بالدارجة 21% مقابل 2–3%).
+- **الحساب:** 3000$ × 254 دج (سوق موازي 7 ديسمبر) = 762,000 دج = 52 زبون بـ 14,900 دج/شهر (4 إعلانات)، ولا ~69 إذا المصاريف 25% (فرضية). RevenueCat: غير 17% من التطبيقات الجداد فاتو 1000$/شهر.
+- **التجربة:** 14 يوم، 30 تاجر، 4,900 دج/إعلان. 5 يخلّصو و2 يعاودو ← نبنيو؛ أقل من 3 ← نبدّلو الفكرة. قبل البيع: Starter فـ ElevenLabs (رخصة تجارية).
 
 ## الإعلانات (آخر تحليل)
 - **سكريبتات O-KAM Pro 4G (25 نوفمبر):** https://claude.ai/artifact/34hjfEzTfq4gKbdyJA8fdN — 10 سكريبتات. صاحب المتجر **عندو غير المحل** (حيط رخام + لوغو DHI كبير + طاولة) ← نبداو بـ «فالمحل 1/2/3» (الرالونج ولا الشمس، سكّرت المحل ونشوفو، الكرطونة) + سكريبت 2 و 6. سكريبتات الأرض/الشانطي/الزريبة من بعد، ولا فيديوهات زبائن حقيقيين بموافقتهم.

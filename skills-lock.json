@@ -189,6 +189,14 @@
       "source": "iart-ai/motion-design-skills",
       "sourceType": "github"
     },
+    "apple-design": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "51f46a0bb090131ec3eaff35e66e931564d9064aaf053a0498e4667471627fee",
+      "installMode": "copy",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "auto-editor": {
       "commit": "9974393021e05bc7c13f61dd2f6b45ab7eac3a2d",
       "computedHash": "971daf282c35d27def1677bd56cd4bc4b9a7ec6a78ef5f25140d0590178e93b3",
@@ -329,6 +337,14 @@
       "source": "refoundai/lenny-skills",
       "sourceType": "github"
     },
+    "competitor-analysis": {
+      "commit": "ed3ede48e242866a85b9bb88c5bcdb1771cbc655",
+      "computedHash": "abe910355856d91540fcdcbb65c9da4ce5fdb0acdf8b275af329b8b32babae43",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/competitor-analysis/SKILL.md",
+      "source": "appeeky/aso-skills",
+      "sourceType": "github"
+    },
     "competitor-profiling": {
       "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "computedHash": "76efcbc21f1aedb9003897638bba2adf265c05415e57444078c57a7a1021f3c2",
@@ -448,6 +464,14 @@
       "source": "elevenlabs/skills",
       "sourceType": "github"
     },
+    "eas-app-stores": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "1e7f6e78962fee16491dc004a32656021c972f7f3500222b0e26a115ee3e868c",
+      "installMode": "copy",
+      "skillPath": "plugins/expo/skills/eas-app-stores/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
     "ecommerce-video-edit": {
       "commit": "4810922f26e289cba917f0a1e5c1bb1d8e21548e",
       "computedHash": "961e9537f1c48ed99a7c969f34715a23abf032931a185d171a01de85043ba9de",
@@ -474,6 +498,46 @@
       "computedHash": "feb5f2b108e42b5a8beb7e9e837eabe318b06dcc0d366485a8071f21ff24d915",
       "skillPath": "skills/evaluating-startup-ideas/SKILL.md",
       "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "expo-design-system": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "254dcadd51eadecb0582b8b2ae5083cf958f55fad13bc5d97ebac1f511f770c5",
+      "installMode": "copy",
+      "skillPath": "plugins/expo/skills/expo-design-system/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-native-ui": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "6f2514b968534810bbabec5003d7ff9caa8553385e19fe6d6a7685ab5882e744",
+      "installMode": "copy",
+      "skillPath": "plugins/expo/skills/expo-native-ui/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-overview": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "ca477599d6cc60eae11b8e1e216a5231984e9d3a2327b97067308027ef7fe7f9",
+      "installMode": "copy",
+      "skillPath": "plugins/expo/skills/expo-overview/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-project-structure": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "04c927facb55e9983bb26451f4fa6acbde2b97650c6566942c223be4766a308d",
+      "installMode": "copy",
+      "skillPath": "plugins/expo/skills/expo-project-structure/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-router": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "ee023d92fdf52f8ddf50c267b72e453e592249110e9ad262ed186248bc296199",
+      "installMode": "copy",
+      "skillPath": "plugins/expo/skills/expo-router/SKILL.md",
+      "source": "expo/skills",
       "sourceType": "github"
     },
     "find-skills": {
@@ -637,6 +701,22 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "mobile-native": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "5a0abd703e9dbe3fa2da28e839097454bafeaac60a6d804be372af5c92f72768",
+      "installMode": "copy",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "monetization-strategy": {
+      "commit": "ed3ede48e242866a85b9bb88c5bcdb1771cbc655",
+      "computedHash": "135f499a0debd0cd5a9025dceebc28c0ce42790650089ad07c1935b3f7bb15fb",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/monetization-strategy/SKILL.md",
+      "source": "appeeky/aso-skills",
+      "sourceType": "github"
+    },
     "motion-art-direction": {
       "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
       "computedHash": "37edb81f8a7384ce2462d2a45578ff582a01bce0c2e171beb841477002d79d57",
@@ -665,6 +745,14 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "onboarding-optimization": {
+      "commit": "ed3ede48e242866a85b9bb88c5bcdb1771cbc655",
+      "computedHash": "420b3039099c55b1f6e24efdaead125c512a56efae46d0017bd3e6b43ebfb05d",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/onboarding-optimization/SKILL.md",
+      "source": "appeeky/aso-skills",
+      "sourceType": "github"
+    },
     "outlier-post-finder": {
       "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
       "computedHash": "54e835e98db740c3ef6cda2c5f273b2b41bf82331168884bd44d03ead2d44457",
@@ -684,6 +772,14 @@
       "computedHash": "3b7827b197a17d3b7a9183f5a1e92c616224588336746607eb79f211f12c5104",
       "skillPath": "skills/paid-media-scaling/SKILL.md",
       "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "paywall-optimization": {
+      "commit": "ed3ede48e242866a85b9bb88c5bcdb1771cbc655",
+      "computedHash": "d19a5ce4b0bd5364db411f80ffdd7df220fbe48e37e6fcae562d9f75a0ef31e3",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/paywall-optimization/SKILL.md",
+      "source": "appeeky/aso-skills",
       "sourceType": "github"
     },
     "popups": {
@@ -985,6 +1081,14 @@
       "computedHash": "b4919a760e0c35ea6a05fb45fbaf4ac5740fe47ed39fbfaf635ec46341973be3",
       "skillPath": "skills/ugc-ad-scripts/SKILL.md",
       "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "ui-research": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8e48f4168e89545e4ae8e392e6d50cb8f8add1dbb1d4a4b77ca54d2510776cc9",
+      "installMode": "copy",
+      "skillPath": "skills/ui-research/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "ui-ux-pro-max": {
