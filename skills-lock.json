@@ -91,6 +91,14 @@
       "source": "scrapecreators/social-media-research-skills",
       "sourceType": "github"
     },
+    "ad-manager": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "b8314dc0d85cf1fdd6882f2c6921e4d9e7e569b240db46b4282876e89dfabd8e",
+      "installMode": "copy",
+      "skillPath": "small-business/skills/ad-manager/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
     "ad-spend-allocation": {
       "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
       "computedHash": "fbd91d381f96d06fe89ed457b38756e1b3373bd1d9e0fd3f7973896c105022c3",
@@ -260,6 +268,14 @@
       "source": "iart-ai/motion-design-skills",
       "sourceType": "github"
     },
+    "blue-ocean-strategy": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "c810c61585a68fea6aeef6c800121f017db0c7fb5abc5d763c717c51d8056e72",
+      "installMode": "copy",
+      "skillPath": "blue-ocean-strategy/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "brand": {
       "commit": "d638695a5f42a9ccf347025b6703872183d86f1d",
       "computedHash": "0bb282ea89391e8709f5d637d733d4b831178a08cddc31325f0500306cd6ae51",
@@ -272,6 +288,14 @@
       "computedHash": "ac290459db68024cb9c401510769ee967aab8948ffe3794f0f8df87f707e4fca",
       "skillPath": "brand-intake/SKILL.md",
       "source": "motion-team/creative-strategy-skills",
+      "sourceType": "github"
+    },
+    "business-pulse": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "8f5dac50db68d85fde773e342b0af6bad6013a49db49b4e38589eea98f76d54b",
+      "installMode": "copy",
+      "skillPath": "small-business/skills/business-pulse/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
       "sourceType": "github"
     },
     "cac-roas-benchmark": {
@@ -302,11 +326,27 @@
       "source": "vargHQ/skills",
       "sourceType": "github"
     },
+    "cash-flow-snapshot": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "0f4dae33e271e5d3d15a022f8fb7fab8d4ffa0fce23edac63dc9bde09409ed1a",
+      "installMode": "copy",
+      "skillPath": "small-business/skills/cash-flow-snapshot/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
     "clips": {
       "commit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136",
       "computedHash": "c273c3fe5673b9ece70490449d87160c63bf76c72274fa173a9b7c3a06bcd9d3",
       "skillPath": "skills/clips/SKILL.md",
       "source": "melvynx/video-agent-skills",
+      "sourceType": "github"
+    },
+    "cold-start-problem": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "b31b6290856cb3523d6d75365cf04a4bec1fc9de63f6b03b8edb6b02d168644f",
+      "installMode": "copy",
+      "skillPath": "cold-start-problem/SKILL.md",
+      "source": "wondelai/skills",
       "sourceType": "github"
     },
     "color-motion": {
@@ -392,6 +432,14 @@
       "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
       "skillPath": "skills/copywriting/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "create-prd": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "55e1d723ec9d3e80b738312ed11ef16bfa5f79e56f73b1c71e1a605a92fed800",
+      "installMode": "copy",
+      "skillPath": "pm-execution/skills/create-prd/SKILL.md",
+      "source": "phuryn/pm-skills",
       "sourceType": "github"
     },
     "creative-mechanics": {
@@ -624,6 +672,22 @@
       "source": "refoundai/lenny-skills",
       "sourceType": "github"
     },
+    "inventory-demand-planning": {
+      "commit": "fb71ac273ddd59baddd127d96d90dc4b8381f7be",
+      "computedHash": "454458d70d739adf438e4eb44e94606ad292e3996a9d2ada45993b875104b3c6",
+      "installMode": "copy",
+      "skillPath": "skills/inventory-demand-planning/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "inventory-planner": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "87151b7b938b6a7f2e7cfb5d8097c6e9f56c86d6fd5c956223959664105b978c",
+      "installMode": "copy",
+      "skillPath": "small-business/skills/inventory-planner/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
     "launch": {
       "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "computedHash": "ea7699102ca69abb4fe293b02ccb7335cf9aa5a5d0151536ed4d4107b7393654",
@@ -694,11 +758,27 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "mcp-builder": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "5a699fa929d99d7e6b1ebe10f13bf960d9ad452b70bd0733efd5d1de9524e285",
+      "installMode": "copy",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
     "media-use": {
       "commit": "b8a50264a1fcef0b08e4d3a7ada1562fc64915b1",
       "computedHash": "a04f23ccee0ae06d2dc06c9895e2d2f181feee3ffda024869d56908d326a3ddb",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "metric-reconciliation": {
+      "commit": "fb71ac273ddd59baddd127d96d90dc4b8381f7be",
+      "computedHash": "488a69cb24f60fa38e3f0efb8673e75cc8f62c0297eaf6d607d2c69ad8a361a8",
+      "installMode": "copy",
+      "skillPath": "skills/metric-reconciliation/SKILL.md",
+      "source": "affaan-m/ECC",
       "sourceType": "github"
     },
     "mobile-native": {
@@ -709,12 +789,28 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "mom-test": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "ab98b37deb30820d9c8486c7f5fc88db64040ccd90e2a567cca29655514a5bb7",
+      "installMode": "copy",
+      "skillPath": "mom-test/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "monetization-strategy": {
       "commit": "ed3ede48e242866a85b9bb88c5bcdb1771cbc655",
       "computedHash": "135f499a0debd0cd5a9025dceebc28c0ce42790650089ad07c1935b3f7bb15fb",
       "installMode": "copy",
       "skillPath": "plugin/skills/monetization-strategy/SKILL.md",
       "source": "appeeky/aso-skills",
+      "sourceType": "github"
+    },
+    "monetizing-innovation": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "91dc67780d41ca6faf8bced898ce5af6f85c879678fd7393cb2c521a8d68ce46",
+      "installMode": "copy",
+      "skillPath": "monetizing-innovation/SKILL.md",
+      "source": "wondelai/skills",
       "sourceType": "github"
     },
     "motion-art-direction": {
@@ -751,6 +847,14 @@
       "installMode": "copy",
       "skillPath": "plugin/skills/onboarding-optimization/SKILL.md",
       "source": "appeeky/aso-skills",
+      "sourceType": "github"
+    },
+    "operator-approval-loop": {
+      "commit": "fb71ac273ddd59baddd127d96d90dc4b8381f7be",
+      "computedHash": "d92bfad9ddf9c00d144b8d5027713a1dbdad0773645ae84c4e4a17394e7d0c46",
+      "installMode": "copy",
+      "skillPath": "skills/operator-approval-loop/SKILL.md",
+      "source": "affaan-m/ECC",
       "sourceType": "github"
     },
     "outlier-post-finder": {
@@ -801,6 +905,14 @@
       "computedHash": "b4fd8d81a4b9a3f1fe5b60ebb5ae9fd8254acc88d9175b7c52abb8208294ecbf",
       "skillPath": "skills/positioning-angles/SKILL.md",
       "source": "boringmarketer/boring-marketing-skills",
+      "sourceType": "github"
+    },
+    "pre-mortem": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "cbf0a927c174b51481d8215b263ad4ddc22679ff2c30abd7cd754223ca04cea3",
+      "installMode": "copy",
+      "skillPath": "pm-execution/skills/pre-mortem/SKILL.md",
+      "source": "phuryn/pm-skills",
       "sourceType": "github"
     },
     "pricing": {
@@ -1020,11 +1132,35 @@
       "source": "melvynx/video-agent-skills",
       "sourceType": "github"
     },
+    "strategy-red-team": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "742a0e6920369724de93153157694658df3721eb16ae4c495b8ac11d1c300a39",
+      "installMode": "copy",
+      "skillPath": "pm-execution/skills/strategy-red-team/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
     "style-sampling": {
       "commit": "7da3bd2d08d70781dfbd00aa60e9b11bbf62d72a",
       "computedHash": "363a54cf4d4dc30dc50864405f97267b9d3460fcdf34638149b244d3157f928c",
       "skillPath": "skills/style-sampling/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "supabase": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "2fbff32fd63b7d31585cacf0ed43e5bf8d05dd20d6c0c751d256cb967a00eec1",
+      "installMode": "copy",
+      "skillPath": "skills/supabase/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+      "installMode": "copy",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "supabase/agent-skills",
       "sourceType": "github"
     },
     "talking-head-b-roll": {
@@ -1166,6 +1302,14 @@
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
       "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
       "sourceType": "github"
     },
     "winning-product-research": {
