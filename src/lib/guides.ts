@@ -22,6 +22,8 @@ export type Guide = {
     note?: string;
   };
   box?: { title: string; img: string; items: string[] };
+  specs?: Record<string, string>; // مواصفات زايدة: يبانو فالمواصفات برك، ماشي فالمقارنة
+  offerNotes?: Record<string, string>; // سطر تحت كل عرض (المفتاح = عدد القطع): علاش زوج ولا ثلاثة
 };
 
 const guides = data as unknown as Record<string, Guide>;

@@ -66,6 +66,9 @@ export default async function ProductPage({ params }: Props) {
   const cmp = comparison(p, all);
   // دليل الاستعمال (فيديو + الربط + الباتري…) للمنتجات اللي عندهم واحد
   const guide = getGuide(p.slug);
+  const bundles = guide?.offerNotes && !p.variants.length && !isOut(p) ? (p.offers || []).filter((o) => o.qty > 1) : [];
+  const fem = p.category.startsWith("cameras"); // كاميرا: تخدم / تريّحلك
+  const short = p.name.split("–")[0].trim().replace(/-/g, "\u2060-\u2060"); // «JT-CLEAR» ما تتقسمش على سطرين
 
   const jsonLd = [
     {
@@ -89,7 +92,7 @@ export default async function ProductPage({ params }: Props) {
           {cat && <> / <Link href={`/category/${cat.slug}`} className="hover:text-brand">{cat.name}</Link></>}
         </nav>
         <div className="grid gap-8 md:grid-cols-2">
-          <div className="md:sticky md:top-28 md:self-start"><Gallery images={p.images} videos={p.images.map((i) => videoFor(i) || "")} spin={spinFor(p.slug)} alt={p.name} badge={off} /></div>
+          <div className="min-w-0 md:sticky md:top-28 md:self-start"><Gallery images={p.images} videos={p.images.map((i) => videoFor(i) || "")} spin={spinFor(p.slug)} alt={p.name} badge={off} /></div>
           <div>
             {cat && <span className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">{cat.icon} {cat.name}</span>}
             {L?.headline && <p className="mt-3 text-lg font-extrabold leading-snug text-brand md:text-xl">{L.headline}</p>}
@@ -105,6 +108,12 @@ export default async function ProductPage({ params }: Props) {
                 <span className="rounded-full bg-sale/10 px-3 py-1 text-sm font-bold text-sale">وفّر {formatPrice(p.compareAtPrice! - p.price)}</span>
               </>}
             </div>
+            {bundles.length > 0 && (
+              <a href="#order" className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-brand/5 px-4 py-2.5 text-sm font-bold text-navy ring-1 ring-brand/20 transition hover:bg-brand/10">
+                <span aria-hidden>🎁</span>
+                {bundles.map((o, k) => <span key={o.qty} className="whitespace-nowrap">{k > 0 && <span className="ml-2 text-muted">·</span>}{o.qty === 2 ? "زوج" : o.qty === 3 ? "ثلاثة" : `${o.qty} قطع`} بـ <b className="font-extrabold text-brand">{formatPrice(o.price)}</b></span>)}
+              </a>
+            )}
             {p.freeShipping && (
               <p className="free-ship mt-3 inline-flex items-center gap-2 rounded-2xl bg-ok/10 px-4 py-2 font-extrabold text-ok ring-1 ring-ok/25">
                 <span className="text-xl">🚚</span> التوصيل مجاني <span className="text-sm font-bold opacity-80">· لـ 58 ولاية</span>
@@ -117,7 +126,7 @@ export default async function ProductPage({ params }: Props) {
             ) : null}
             {guide?.video && (
               <a href="#how-to" className="mt-3 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-extrabold text-white transition hover:bg-navy-2">
-                <span className="grid size-6 place-items-center rounded-full bg-white/15 text-xs">▶</span> شوف كيفاش يخدم ويتركّب (فيديو)
+                <span className="grid size-6 place-items-center rounded-full bg-white/15 text-xs">▶</span> شوف كيفاش {fem ? "تخدم وتتركّب" : "يخدم ويتركّب"} (فيديو)
               </a>
             )}
             {isLow(p) && <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800">⚠️ باقي {p.stock} برك فالمخزون</p>}
@@ -129,7 +138,7 @@ export default async function ProductPage({ params }: Props) {
                   <p className="mt-1 text-sm text-muted">راسلنا ونقولولك وقتاش يرجع، ولا نعاونوك تختار منتج آخر.</p>
                   <div className="mt-4"><ContactBlock socials={false} compact /></div>
                 </div>
-              ) : <OrderForm product={p} wilayas={wilayas} />}
+              ) : <OrderForm product={p} wilayas={wilayas} offerNotes={guide?.offerNotes} />}
             </div>
             <Trust compact />
           </div>
@@ -160,14 +169,14 @@ export default async function ProductPage({ params }: Props) {
 
       {/* 3. الحل — موشن جرافيك بصورة المنتج الحقيقية */}
       {L?.benefits.length ? (
-        <MotionShowcase image={motionImage} name={p.name} headline={`كيفاش ${p.name.split("–")[0].trim()} يريّحلك بالك؟`} benefits={L.benefits} scan={p.category.startsWith("cameras") || p.category === "hidden"} />
+        <MotionShowcase image={motionImage} name={p.name} headline={`كيفاش ${short} ${fem ? "تريّحلك" : "يريّحلك"} بالك؟`} benefits={L.benefits} scan={p.category.startsWith("cameras") || p.category === "hidden"} />
       ) : null}
 
       {/* 4. المميزات */}
       {L?.benefits.length ? (
         <section className="py-14">
           <div className="mx-auto max-w-6xl px-4">
-            <h2 className="mb-3 text-center text-2xl font-extrabold text-navy md:text-3xl">علاش تختار {p.name.split("–")[0].trim()}؟</h2>
+            <h2 className="mb-3 text-center text-2xl font-extrabold text-navy md:text-3xl">علاش تختار {short}؟</h2>
             {L.uses.length > 0 && <p className="mb-8 text-center text-sm text-muted">📍 تنفعك ل: {L.uses.join(" · ")}</p>}
             <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
               {L.benefits.map((b, k) => (
@@ -185,7 +194,7 @@ export default async function ProductPage({ params }: Props) {
       ) : null}
 
       {/* 4ب. دليل الاستعمال: الفيديو، كيفاش يخدم، الربط، الباتري، الكرطونة */}
-      {guide && <ProductGuide g={guide} name={p.name} specs={L?.specs} price={isOut(p) ? undefined : formatPrice(p.price)} />}
+      {guide && <ProductGuide g={guide} name={p.name} specs={{ ...L?.specs, ...guide.specs }} price={isOut(p) ? undefined : formatPrice(p.price)} />}
 
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-14">
         {/* 5. الصور */}

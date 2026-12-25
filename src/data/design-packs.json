@@ -191,6 +191,24 @@
       ],
       "videos": [],
       "photo": "/ads/mini-doorbell-camera/photo-s.webp"
+    },
+    "jt-clear-bulb-camera": {
+      "images": [
+        "/ads/jt-clear-bulb-camera/1s.webp",
+        "/ads/jt-clear-bulb-camera/2s.webp",
+        "/ads/jt-clear-bulb-camera/3s.webp",
+        "/ads/jt-clear-bulb-camera/4s.webp",
+        "/ads/jt-clear-bulb-camera/5s.webp",
+        "/ads/jt-clear-bulb-camera/6s.webp"
+      ],
+      "videos": [
+        "/ads/jt-clear-bulb-camera/1s.mp4",
+        "/ads/jt-clear-bulb-camera/2s.mp4",
+        "/ads/jt-clear-bulb-camera/3s.mp4",
+        "/ads/jt-clear-bulb-camera/4s.mp4",
+        "/ads/jt-clear-bulb-camera/5s.mp4"
+      ],
+      "photo": "/ads/jt-clear-bulb-camera/photo-s.webp"
     }
   }
 }
