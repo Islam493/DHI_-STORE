@@ -40,6 +40,7 @@
     - **الدومين:** نزيدو `www.dhielectronics.store` فـ Pages ← Custom domains **قبل**، ومن بعد CNAME `www` فـ Namecheap ← `<project>.pages.dev`، و`@` ← URL Redirect لـ www.
     - **الحدود:** 10ms CPU لكل طلب API. الطلبية ~5ms وأول طلب بعد السكوت أكثر: نشيّكوها بعد النشر. حساب موظف بكلمة سر (scrypt) يقدر يفوت الحد؛ درك صاحب المتجر برك.
     - روابط `dhi-store-dhi11.vercel.app` فالإعلانات القدام يبقاو طافيين: نبدّلوهم لـ www.
+  - نفس النهار: حساب إعلانات فيسبوك وصل لـ **حد الصرف تاع الحساب** (`account_spend_limit_reached`) ← الإعلانات حابسة وحدها. ما نطلّعوش الحد ولا ننشرو الإعلانات المسودة حتى يرجع المتجر.
 - الدومين: **https://www.dhielectronics.store** (Namecheap → Vercel: A @ 216.198.79.1، CNAME www). `dhielectronics.store` يحوّل لـ www. الرابط القديم `dhi-store-dhi11.vercel.app` مازال يخدم.
 - شوبيفاي **مسكّر**. الروابط القدام تاع شوبيفاي تحوّل وحدها (`src/middleware.ts` + `src/data/shopify-redirects.json`).
 - ملفات SQL فـ `supabase/` (phase3, abandoned, whatsapp…): صاحب المتجر ينفّذهم فـ Supabase ← SQL Editor.
