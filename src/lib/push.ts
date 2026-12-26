@@ -20,7 +20,7 @@ async function write(d: PushData) {
 export async function vapid() {
   const d = await read();
   if (d.vapid?.publicKey && d.vapid.privateKey) return { data: d, keys: d.vapid };
-  const keys = webpush.generateVAPIDKeys();
+  const keys = await webpush.generateVAPIDKeys();
   const next = { ...d, vapid: keys };
   await write(next);
   return { data: next, keys };

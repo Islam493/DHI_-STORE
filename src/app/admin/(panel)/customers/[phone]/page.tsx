@@ -1,14 +1,15 @@
 "use client";
 import Link from "next/link";
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouteId } from "@/components/admin/useRouteId";
 import { api, fmt, timeAgo } from "@/components/admin/api";
 import { Skeleton, toast } from "@/components/admin/ui";
 import { statuses, type Order, type Status } from "@/lib/order-types";
 
 type C = { phone: string; name: string; wilaya: string; commune: string; address: string; orders: number; delivered: number; cancelled: number; returned: number; spent: number; first: string; last: string; blocked: boolean };
 
-export default function CustomerPage({ params }: { params: Promise<{ phone: string }> }) {
-  const { phone } = use(params);
+export default function CustomerPage() {
+  const phone = useRouteId();
   const [d, setD] = useState<{ customer: C; note: string; orders: Order[] } | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [err, setErr] = useState("");

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { formatPrice } from "@/lib/config";
-import { discountPercent, isOut, type Product } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
+import { discountPercent, isOut } from "@/lib/product-list";
 import { landingFor } from "@/lib/landing-pages";
 
 export default function ProductCard({ p: base, priority = false }: { p: Product; priority?: boolean }) {

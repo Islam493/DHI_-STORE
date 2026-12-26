@@ -11,6 +11,9 @@ const esc = (v: unknown) => {
   return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
+// منسّق واحد لكل السطور: toLocaleString فكل سطر كان ثقيل بزاف
+const day = new Intl.DateTimeFormat("fr-DZ", { timeZone: "Africa/Algiers", dateStyle: "short", timeStyle: "medium" });
+
 // تصدير CSV يتحل فـ Excel بالعربية (UTF-8 BOM)
 export async function GET(req: Request) {
   const g = await guard("orders.export"); if (g) return g;
@@ -20,7 +23,7 @@ export async function GET(req: Request) {
     const rows = await dbSelectAll<Order>("orders", { ...q, order: q.order });
     const head = ["رقم الطلبية", "التاريخ", "الحالة", "الاسم", "الهاتف", "رقم الولاية", "الولاية", "البلدية", "العنوان", "التوصيل", "المنتج", "النوع", "الكمية", "سعر الوحدة", "سعر التوصيل", "المجموع", "رقم التتبع", "ملاحظة الزبون", "ملاحظة داخلية"];
     const lines = rows.map((o) => [
-      o.id, new Date(o.created_at).toLocaleString("fr-DZ", { timeZone: "Africa/Algiers" }), statuses[o.status as Status]?.label || o.status,
+      o.id, day.format(new Date(o.created_at)), statuses[o.status as Status]?.label || o.status,
       o.customer_name, o.phone, o.wilaya_code, o.wilaya_name, o.commune, o.address, o.delivery_method === "desk" ? "مكتب" : "دار",
       o.product_name, o.variant, o.quantity, o.unit_price, o.shipping_fee, o.total, o.tracking, o.note, o.internal_note,
     ].map(esc).join(","));

@@ -62,7 +62,7 @@ async function readLocal<T>(table: string): Promise<T[]> {
   try { return JSON.parse(await fs.readFile(path.join(LOCAL_DIR, `${table}.json`), "utf8")); } catch { return []; }
 }
 async function writeLocal(table: string, rows: unknown[]) {
-  if (process.env.VERCEL) throw new Error("Supabase is not configured");
+  if (process.env.VERCEL || process.env.CF_PAGES) throw new Error("Supabase is not configured");
   await fs.mkdir(LOCAL_DIR, { recursive: true });
   await fs.writeFile(path.join(LOCAL_DIR, `${table}.json`), JSON.stringify(rows, null, 2));
 }
@@ -189,7 +189,7 @@ export async function uploadImage(file: Blob, name: string): Promise<string> {
   const ext = (name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
   const key = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   if (!hasSupabase) {
-    if (process.env.VERCEL) throw new Error("Supabase is not configured");
+    if (process.env.VERCEL || process.env.CF_PAGES) throw new Error("Supabase is not configured");
     const dir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, key), Buffer.from(await file.arrayBuffer()));

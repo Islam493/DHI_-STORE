@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useRouteId } from "@/components/admin/useRouteId";
 import { api, fmt, timeAgo } from "@/components/admin/api";
 import StatusPicker from "@/components/admin/StatusPicker";
 import ShipPanel from "@/components/admin/ShipPanel";
@@ -21,8 +22,8 @@ const waTick: Record<string, string> = { sent: "✓", delivered: "✓✓", read:
 
 const fullDate = (iso: string) => new Date(iso).toLocaleString("fr-DZ", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
-export default function OrderPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
+export default function OrderPage() {
+  const id = useRouteId();
   const router = useRouter();
   const [d, setD] = useState<Data | null>(null);
   const [err, setErr] = useState("");

@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
-import { use, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useRouteId } from "@/components/admin/useRouteId";
 import { api } from "@/components/admin/api";
 import { confirmAction } from "@/components/admin/ui";
 import { categories } from "@/lib/categories";
@@ -66,8 +67,8 @@ async function shrink(file: File): Promise<Blob> {
   return new Promise((r) => c.toBlob((b) => r(b || file), "image/webp", 0.85));
 }
 
-export default function EditProduct({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
+export default function EditProduct() {
+  const id = useRouteId();
   const isNew = id === "new";
   const router = useRouter();
   const [f, setF] = useState<Form | null>(isNew ? empty : null);

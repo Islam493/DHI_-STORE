@@ -3,6 +3,9 @@ import { categories, getProducts } from "@/lib/catalog";
 import { store } from "@/lib/config";
 import { landingFor } from "@/lib/landing-pages";
 
+// .tsx: نسخة Cloudflare تبني غير ملفات tsx (الـ API يخدم وحدو فـ worker)
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getProducts();
   return [
