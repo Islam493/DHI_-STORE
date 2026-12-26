@@ -31,6 +31,8 @@
 ## التقنية
 - Next.js 15 (App Router) + React 19 + Tailwind v4 + TypeScript. قاعدة البيانات Supabase (REST بمفتاح السيرفر، RLS). محلياً بلا Supabase: ملفات JSON فـ `data/local-db` (ما تتبعثش لـ git).
 - الاستضافة Vercel: كل push لـ `main` فـ `Islam493/DHI_-STORE` يخرج للموقع وحدو.
+- **⛔ 26 ديسمبر 2026: المتجر طافي (402 `DEPLOYMENT_DISABLED`) في كل الصفحات واللوحة.** حساب Vercel (team `dhi11`) على الخطة المجانية **Hobby**، وVercel وقّفو (غالباً تجاوز حدود الخطة؛ الحد بالضبط يبان غير فـ Vercel ← Usage ولا فـ الإيميل). كان يخدم حتى 13:39 بتوقيت الجزاير. الكود وSupabase سليمين. **الحل عند صاحب المتجر: يطلّع لـ Pro** (Hobby ماشي للتجارة). كي يرجع: نشيّكو 200 على الصفحات، ومن بعد نعرفو أيّا حد تجاوزناه ونقصّوه (الفيديوهات، تحديث اللوحة كل 30 ثانية فـ `src/components/admin/Shell.tsx`، خطأ الجدول الناقص `order_automation`).
+  - نفس النهار: حساب إعلانات فيسبوك وصل لـ **حد الصرف تاع الحساب** (`account_spend_limit_reached`) ← الإعلانات حابسة وحدها. ما نطلّعوش الحد ولا ننشرو الإعلانات المسودة حتى يرجع المتجر.
 - الدومين: **https://www.dhielectronics.store** (Namecheap → Vercel: A @ 216.198.79.1، CNAME www). `dhielectronics.store` يحوّل لـ www. الرابط القديم `dhi-store-dhi11.vercel.app` مازال يخدم.
 - شوبيفاي **مسكّر**. الروابط القدام تاع شوبيفاي تحوّل وحدها (`src/middleware.ts` + `src/data/shopify-redirects.json`).
 - ملفات SQL فـ `supabase/` (phase3, abandoned, whatsapp…): صاحب المتجر ينفّذهم فـ Supabase ← SQL Editor.
