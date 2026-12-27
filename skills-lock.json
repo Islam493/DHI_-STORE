@@ -462,6 +462,13 @@
       "source": "vargHQ/skills",
       "sourceType": "github"
     },
+    "editing-montage": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "bc8a5208b3ae51a1fff0d6dcfd5d6e7bd6da34f773ab35f82e38d7f0d1cacdcb",
+      "skillPath": "skills/production/post-production/editing-montage/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
     "emails": {
       "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "computedHash": "7b86787d2e388c4b8c0c7ca3909d70eb0f4297cf7803df67b1f3b932ee98f916",
@@ -658,6 +665,13 @@
       "source": "iart-ai/motion-design-skills",
       "sourceType": "github"
     },
+    "motionmaxxing": {
+      "commit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+      "computedHash": "6a902b4a663d1b27ce38f2103cec2ef83619933f2a429f245fcf3765220e80ad",
+      "skillPath": "SKILL.md",
+      "source": "tejashmakwana/motionmaxxing",
+      "sourceType": "github"
+    },
     "music": {
       "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
       "computedHash": "526c5156d1c711c459c6ad8688a8bee245a6605545a59c0c46decc948337a701",
@@ -728,6 +742,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "product-ad-production": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "7489d9a02f0dc2efcfbaecc338d67694fc4de2381e3f4ae2ba74b8d680394984",
+      "skillPath": "skills/production/content-formats/product-ad-production/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
     "product-demand-research": {
       "commit": "20905eda7cf7f77c806479e74f0cc7f98be41258",
       "computedHash": "20c718d8328ce1241095675fdfff7ffddabc73a9f949d8c750761a5467b04610",
@@ -740,6 +761,13 @@
       "computedHash": "c1106720e3d801e9b731110ef22e7b1b055f65a4de32136762683307a74707bc",
       "skillPath": "skills/product-marketing/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "promo-video": {
+      "commit": "18bdc66e5bceb440dfeb48a933de5bce1bb33312",
+      "computedHash": "e6ed460a3d7093276419d69e1c5d8a57905be6f0e7c79bd71c0fe14521417269",
+      "skillPath": "skills/promo-video/SKILL.md",
+      "source": "iart-ai/ecommerce-video-skills",
       "sourceType": "github"
     },
     "reddit-customer-research": {
@@ -868,6 +896,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "sfx-real-library": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "70317426a203a2e7ec6ee76e66d085b9e6fe6035c6bc7610055758b29d0eb108",
+      "skillPath": "skills/sound-effects/SKILL.md",
+      "source": "barty-bart/motion-graphics",
+      "sourceType": "github"
+    },
     "short-editing": {
       "commit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136",
       "computedHash": "404ad5d0a1e765c559370d66cdd3e342e5d57b07db1bef213ba63e1c72497c0e",
@@ -915,6 +950,13 @@
       "computedHash": "04a090089fa5f39d2ddbe1ae1db0548a66101c8a541f8b3874769643bfcef7ad",
       "skillPath": "skills/social/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "social-short-production": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "8bdf5edee169bf62b446f3209b21ba419747f79446b80657ea830c8b5cc329b0",
+      "skillPath": "skills/production/content-formats/social-short-production/SKILL.md",
+      "source": "calesthio/generative-media-skills",
       "sourceType": "github"
     },
     "sound-effects": {
