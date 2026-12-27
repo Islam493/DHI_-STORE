@@ -637,6 +637,20 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "meta-ad-rejection-fixer": {
+      "commit": "6f7427b897a50588d83bf958b479bbbf83cfadd6",
+      "computedHash": "cff55b21ee8b5871b30eb56da0d20e272acd6b46ef1cb6e5a83670a18bbe3843",
+      "skillPath": "skills/meta-ad-rejection-fixer/SKILL.md",
+      "source": "insightful-pipe/meta-ads-skills",
+      "sourceType": "github"
+    },
+    "meta-automated-rules-builder": {
+      "commit": "6f7427b897a50588d83bf958b479bbbf83cfadd6",
+      "computedHash": "1e841992181d014ec573c80b759dd7c43b24de90777df88cf22890d150c4e817",
+      "skillPath": "skills/meta-automated-rules-builder/SKILL.md",
+      "source": "insightful-pipe/meta-ads-skills",
+      "sourceType": "github"
+    },
     "motion-art-direction": {
       "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
       "computedHash": "37edb81f8a7384ce2462d2a45578ff582a01bce0c2e171beb841477002d79d57",
