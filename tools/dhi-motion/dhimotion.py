@@ -128,7 +128,7 @@ def build_ass(cfg, M):
     fs = cfg.get("caption_size", 96)
     y = cfg.get("caption_y", 1080)
     maxw = cfg.get("caption_max_width", 860)
-    gap = fs * 0.28
+    gap = fs * cfg.get("caption_gap", 0.28)
     padx, pady = 22, 14
     boxh = fs * 0.92 + pady
     whisper = json.load(open(cfg["words"])) if cfg.get("words") else []
@@ -174,9 +174,12 @@ def build_ass(cfg, M):
 
     # feature chips (top)
     cfs, cy = 50, cfg.get("chip_y", 300)
-    Mc = LibassMeasure("Tajawal Bold", cfs, cfg["fontsdir"], cfg["work"])
+    Mc = LibassMeasure("Tajawal ExtraBold", cfs, cfg["fontsdir"], cfg["work"])
     Mc.prime([c[2] for c in cfg.get("chips", [])])
-    for s, e, text in cfg.get("chips", []):
+    cy0 = cy
+    for c in cfg.get("chips", []):  # [start, end, text, y?]
+        s, e, text = c[:3]
+        cy = c[3] if len(c) > 3 else cy0
         tw = Mc.width(text)
         dot = 30
         pw, ph = tw + dot + 26 + 56, 92
@@ -215,7 +218,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,Tajawal ExtraBold,{fs},{col(WHITE)},{col(WHITE)},{col(NAVY)},{col(NAVY, 0x70)},0,0,0,0,100,100,0,0,1,6,4,5,0,0,0,-1
 Style: Box,Tajawal ExtraBold,{fs},{col(BLUE)},{col(BLUE)},{col(NAVY)},{col(NAVY, 0x60)},0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,-1
-Style: Chip,Tajawal Bold,{cfs},{col(WHITE)},{col(WHITE)},{col(NAVY)},{col(NAVY)},0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,-1
+Style: Chip,Tajawal ExtraBold,{cfs},{col(WHITE)},{col(WHITE)},{col(NAVY)},{col(NAVY)},0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,-1
 Style: Label,Tajawal Bold,34,{col(WHITE)},{col(WHITE)},{col('000000', 0x70)},{col('000000', 0x70)},0,0,0,0,100,100,0,0,3,10,0,4,0,0,0,-1
 Style: Price,Tajawal ExtraBold,118,{col(WHITE)},{col(WHITE)},{col(NAVY)},{col(NAVY)},0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,-1
 
@@ -311,8 +314,10 @@ def render(cfg):
         last = "vl"
 
     fontsdir = cfg["fontsdir"]
-    fg.append(f"[{last}]ass={ass}:fontsdir={fontsdir}:shaping=complex,"
-              f"drawbox=x=0:y=0:w='iw*t/{dur:.3f}':h=12:color=0x{BLUE}@1:t=fill,format=yuv420p[v]")
+    # progress bar: a blue strip that slides in (drawbox reads `t` as its thickness, so it cannot grow with time)
+    fg.append(f"color=c=0x{BLUE}:s={W}x12:r={FPS}:d={dur:.3f}[bar]")
+    fg.append(f"[{last}]ass={ass}:fontsdir={fontsdir}:shaping=complex[va]")
+    fg.append(f"[va][bar]overlay=x='-W+W*t/{dur:.3f}':y=0:eof_action=pass,format=yuv420p[v]")
 
     # audio: voice + soft sfx on chips/pops/price
     pop_wav, whoosh_wav = sfx(work)
