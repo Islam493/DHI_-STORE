@@ -36,7 +36,11 @@ function legacy(req: NextRequest) {
   }
   if (parts[0] === "collections") return to("/search");
   if (parts[0] === "pages") return to(parts[1]?.includes("contact") ? "/contact" : "/");
-  if (parts[0] === "policies") return to(/refund|return/.test(parts[1] || "") ? "/policies/returns" : /shipping/.test(parts[1] || "") ? "/policies/shipping" : "/");
+  if (parts[0] === "policies") {
+    const page = /refund|return/.test(parts[1] || "") ? "/policies/returns" : /shipping/.test(parts[1] || "") ? "/policies/shipping" : "/";
+    // الصفحة الجديدة نفسها: ما نحوّلوهاش لروحها (كانت تدور بلا نهاية وما تتحلش)
+    return req.nextUrl.pathname === page ? NextResponse.next() : to(page);
+  }
   if (["cart", "account", "checkouts", "checkout"].includes(parts[0])) return to("/");
   return NextResponse.next();
 }

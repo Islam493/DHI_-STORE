@@ -39,8 +39,8 @@ const I = {
   chev: "M6 9l6 6 6-6",
 };
 
-// lp: صفحة الهبوط (السعر الخاص بيها يتحسب فالسيرفر)
-export default function OrderForm({ product, wilayas, lp }: { product: Product; wilayas: Wilaya[]; lp?: string }) {
+// lp: صفحة الهبوط (السعر الخاص بيها يتحسب فالسيرفر). offerNotes: سطر صغير تحت كل عرض
+export default function OrderForm({ product, wilayas, lp, offerNotes }: { product: Product; wilayas: Wilaya[]; lp?: string; offerNotes?: Record<string, string> }) {
   const router = useRouter();
   const [variant, setVariant] = useState(product.variants[0]?.name ?? "");
   const [qty, setQty] = useState(1);
@@ -257,10 +257,20 @@ export default function OrderForm({ product, wilayas, lp }: { product: Product; 
                     <span className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${on ? "border-brand bg-brand text-white" : "border-line"}`}>{on && <Ico d={I.check} className="size-3" />}</span>
                     <span className="flex-1">
                       <b className="block font-extrabold text-navy">{pieces(o.qty)}</b>
-                      {o.qty > 1 && <span className="text-xs font-semibold text-muted">{formatPrice(Math.round(o.price / o.qty))} للقطعة</span>}
+                      {offerNotes?.[o.qty] && <span className="block text-xs leading-5 text-muted">{offerNotes[o.qty]}</span>}
+                      {o.qty > 1 && <span className="text-xs font-semibold text-muted">{formatPrice(Math.round(o.price / o.qty))} للقطعة{offerNotes && !free ? " · توصيل واحد" : ""}</span>}
                     </span>
-                    {save > 0 && <span className="rounded-full bg-ok/10 px-2.5 py-1 text-xs font-extrabold text-ok">وفّر {formatPrice(save)}</span>}
-                    <b className="text-lg font-extrabold text-brand">{formatPrice(o.price)}</b>
+                    {offerNotes ? (
+                      <span className="shrink-0 text-left">
+                        <b className="block text-lg font-extrabold leading-7 text-brand">{formatPrice(o.price)}</b>
+                        {save > 0 && <span className="mt-0.5 inline-block rounded-full bg-ok/10 px-2.5 py-0.5 text-xs font-extrabold text-ok">وفّر {formatPrice(save)}</span>}
+                      </span>
+                    ) : (
+                      <>
+                        {save > 0 && <span className="rounded-full bg-ok/10 px-2.5 py-1 text-xs font-extrabold text-ok">وفّر {formatPrice(save)}</span>}
+                        <b className="text-lg font-extrabold text-brand">{formatPrice(o.price)}</b>
+                      </>
+                    )}
                   </button>
                 );
               })}
