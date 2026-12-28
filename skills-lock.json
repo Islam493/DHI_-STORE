@@ -841,6 +841,15 @@
       "source": "iart-ai/motion-design-skills",
       "sourceType": "github"
     },
+    "motion-design": {
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "computedHash": "8859ae9a2bfff42fbaeb062082cab53bccdde6f0424b5b0d5a067686980eb35e",
+      "installMode": "copy",
+      "skillPath": "skills/motion-design/SKILL.md",
+      "source": "LottieFiles/motion-design-skill",
+      "sourceType": "github",
+      "trimmed": "without reference/export-and-render.md and its section (it only promotes an external server)"
+    },
     "motionmaxxing": {
       "commit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
       "computedHash": "6a902b4a663d1b27ce38f2103cec2ef83619933f2a429f245fcf3765220e80ad",
