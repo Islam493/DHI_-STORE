@@ -413,6 +413,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "customs-trade-compliance": {
+      "commit": "7959e91ab49718f7e82f63915193404b93ea316a",
+      "computedHash": "b831be00c00753f5390ebeb3d23d346fb0dbbec3cdfc2d65b730a3fc7bf2b071",
+      "skillPath": "skills/customs-trade-compliance/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "deep-research": {
       "commit": "f2f2c0fa4e7617ca84c86b63f4bb40f77a746933",
       "computedHash": "2a7d4d092bb58c3add869b87a91f2b1fa82d497214677382d686189efa383bfc",
