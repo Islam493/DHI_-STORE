@@ -3,7 +3,6 @@ import landingSeed from "@/data/landing.json";
 import { dbSelect, hasSupabase } from "./db";
 import { getSettings } from "./settings";
 import { packImages } from "./design-packs";
-import { landingFor } from "./landing-pages";
 
 export type Variant = { name: string; price: number };
 // عرض: عدد القطع والسعر الكامل تاعهم (مثال: 2 قطع بـ 10,000 دج)
@@ -114,9 +113,6 @@ export const fromRow = (r: ProductRow): Product => ({
 
 // المتجر ما يشوفش سعر الشراء
 export const publicProduct = (p: Product): Product => ({ ...p, cost: undefined });
-export const isOut = (p: Product) => typeof p.stock === "number" && p.stock <= 0;
-export const isLow = (p: Product) => typeof p.stock === "number" && p.stock > 0 && p.stock <= (p.lowStock ?? 3);
-
 // كل المنتجات (حتى المخبيين). قبل ما تتنقل لقاعدة البيانات، نستعملو المنتجات القديمة.
 export async function getAllProducts(fresh = false): Promise<Product[]> {
   try {
@@ -147,11 +143,6 @@ export async function productsIn(category: string) {
   return (await getProducts()).filter((p) => p.category === category);
 }
 
-export function discountPercent(p: { price: number; compareAtPrice: number | null }) {
-  if (!p.compareAtPrice || p.compareAtPrice <= p.price) return 0;
-  return Math.round((1 - p.price / p.compareAtPrice) * 100);
-}
-
 // الأكثر طلبا: من الطلبيات الحقيقية (آخر 90 يوم). إذا ما كانش بيانات → null
 export async function bestSellerIds(): Promise<string[] | null> {
   try {
@@ -174,28 +165,5 @@ export async function bestSellerIds(): Promise<string[] | null> {
   }
 }
 
-// بحث بالعربية (بلا تشكيل، أ/إ/آ = ا، ة = ه، ى = ي)
-export function normalizeAr(s: string) {
-  return s.toLowerCase().replace(/[ً-ٟـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
-}
-
-export function searchProducts(list: Product[], q: string) {
-  const words = normalizeAr(q).split(/\s+/).filter(Boolean);
-  if (!words.length) return list;
-  return list.filter((p) => {
-    const hay = normalizeAr([p.name, p.tagline, p.landing?.sub || "", ...(p.landing?.benefits.map((b) => b.title) || []), ...p.description.slice(0, 6)].join(" "));
-    return words.every((w) => hay.includes(w));
-  });
-}
-
-export type SortKey = "featured" | "price-asc" | "price-desc" | "discount";
-export function sortProducts(list: Product[], sort: SortKey) {
-  const l = [...list];
-  // السعر اللي يبان فالكارطة (صفحة الهبوط إذا كاينة)
-  const shown = (p: Product) => { const lp = landingFor(p.slug, p.variants); return lp ? { price: lp.price, compareAtPrice: lp.compareAt } : p; };
-  if (sort === "price-asc") l.sort((a, b) => shown(a).price - shown(b).price);
-  if (sort === "price-desc") l.sort((a, b) => shown(b).price - shown(a).price);
-  if (sort === "discount") l.sort((a, b) => discountPercent(shown(b)) - discountPercent(shown(a)));
-  if (sort === "featured") l.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-  return l;
-}
+// دوال خفيفة تخدم حتى فالمتصفح (الترتيب، البحث، التخفيض، المخزون)
+export { discountPercent, isLow, isOut, normalizeAr, searchProducts, sortProducts, type SortKey } from "./product-list";
