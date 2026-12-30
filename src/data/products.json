@@ -48,18 +48,14 @@
     "tagline": "كاميرا WiFi فشكل لمبة: لايف من تيليفونك، إشعار كي يتحرّك حد، وتدور 360°",
     "category": "cameras-wifi",
     "active": true,
-    "price": 6200,
-    "compareAtPrice": null,
+    "price": 5200,
+    "compareAtPrice": 6200,
     "variants": [],
     "images": [],
     "offers": [
       {
         "qty": 2,
-        "price": 12000
-      },
-      {
-        "qty": 3,
-        "price": 17700
+        "price": 10200
       }
     ],
     "description": [

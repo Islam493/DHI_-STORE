@@ -124,12 +124,12 @@
   "jt-clear-bulb-camera": {
     "offerNotes": {
       "1": "للحانوت ولا الدار",
-      "2": "وحدة للحانوت ووحدة للدار",
-      "3": "الحانوت، الدار، ودار الوالدين"
+      "2": "وحدة للحانوت ووحدة للدار"
     },
+    "limited": "العرض محدود، والكمية جد محدودة",
     "video": {
-      "src": "/guides/jt-clear-bulb-camera/how-to.mp4",
-      "poster": "/guides/jt-clear-bulb-camera/how-to-poster.webp",
+      "src": "/guides/jt-clear-bulb-camera/how-to-2.mp4",
+      "poster": "/guides/jt-clear-bulb-camera/how-to-2-poster.webp",
       "title": "شوفها تخدم قبل ما تشري",
       "text": "فأقل من دقيقة: واش يصرا كي يدخل حد للحانوت، كيفاش تتركّب فبلاصة اللمبة، وكيفاش تربطها بتيليفونك.",
       "points": [

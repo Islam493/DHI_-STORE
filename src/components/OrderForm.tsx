@@ -40,7 +40,7 @@ const I = {
 };
 
 // lp: صفحة الهبوط (السعر الخاص بيها يتحسب فالسيرفر). offerNotes: سطر صغير تحت كل عرض
-export default function OrderForm({ product, wilayas, lp, offerNotes }: { product: Product; wilayas: Wilaya[]; lp?: string; offerNotes?: Record<string, string> }) {
+export default function OrderForm({ product, wilayas, lp, offerNotes, limited }: { product: Product; wilayas: Wilaya[]; lp?: string; offerNotes?: Record<string, string>; limited?: string }) {
   const router = useRouter();
   const [variant, setVariant] = useState(product.variants[0]?.name ?? "");
   const [qty, setQty] = useState(1);
@@ -238,6 +238,7 @@ export default function OrderForm({ product, wilayas, lp, offerNotes }: { produc
               {product.compareAtPrice && product.compareAtPrice > unit && <span className="text-xs text-white/60 line-through">{formatPrice(product.compareAtPrice)}</span>}
               {free && <span className="rounded-full bg-ok px-2 py-0.5 text-[11px] font-extrabold">🚚 توصيل مجاني</span>}
             </p>
+            {limited && <p className="mt-0.5 text-xs font-bold text-amber-300">⏳ {limited}</p>}
           </div>
         </div>
       </div>

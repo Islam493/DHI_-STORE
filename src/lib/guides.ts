@@ -24,6 +24,7 @@ export type Guide = {
   box?: { title: string; img: string; items: string[] };
   specs?: Record<string, string>; // مواصفات زايدة: يبانو فالمواصفات برك، ماشي فالمقارنة
   offerNotes?: Record<string, string>; // سطر تحت كل عرض (المفتاح = عدد القطع): علاش زوج ولا ثلاثة
+  limited?: string; // «العرض محدود…»: يبان غير كي يكون سعر قديم مشطوب، وينتحى وحدو كي يخلاص التخفيض
 };
 
 const guides = data as unknown as Record<string, Guide>;

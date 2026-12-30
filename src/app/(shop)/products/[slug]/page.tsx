@@ -67,6 +67,7 @@ export default async function ProductPage({ params }: Props) {
   // دليل الاستعمال (فيديو + الربط + الباتري…) للمنتجات اللي عندهم واحد
   const guide = getGuide(p.slug);
   const bundles = guide?.offerNotes && !p.variants.length && !isOut(p) ? (p.offers || []).filter((o) => o.qty > 1) : [];
+  const limited = off > 0 && !isOut(p) ? guide?.limited : undefined;
   const fem = p.category.startsWith("cameras"); // كاميرا: تخدم / تريّحلك
   const short = p.name.split("–")[0].trim().replace(/-/g, "\u2060-\u2060"); // «JT-CLEAR» ما تتقسمش على سطرين
 
@@ -108,6 +109,12 @@ export default async function ProductPage({ params }: Props) {
                 <span className="rounded-full bg-sale/10 px-3 py-1 text-sm font-bold text-sale">وفّر {formatPrice(p.compareAtPrice! - p.price)}</span>
               </>}
             </div>
+            {limited && (
+              <p className="mt-3 flex items-center gap-2.5 rounded-2xl bg-sale/10 px-4 py-2.5 font-extrabold text-sale ring-1 ring-sale/25">
+                <span className="relative flex size-2.5 shrink-0" aria-hidden><span className="absolute inline-flex size-full animate-ping rounded-full bg-sale opacity-60" /><span className="relative inline-flex size-2.5 rounded-full bg-sale" /></span>
+                {limited}
+              </p>
+            )}
             {bundles.length > 0 && (
               <a href="#order" className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-brand/5 px-4 py-2.5 text-sm font-bold text-navy ring-1 ring-brand/20 transition hover:bg-brand/10">
                 <span aria-hidden>🎁</span>
@@ -138,7 +145,7 @@ export default async function ProductPage({ params }: Props) {
                   <p className="mt-1 text-sm text-muted">راسلنا ونقولولك وقتاش يرجع، ولا نعاونوك تختار منتج آخر.</p>
                   <div className="mt-4"><ContactBlock socials={false} compact /></div>
                 </div>
-              ) : <OrderForm product={p} wilayas={wilayas} offerNotes={guide?.offerNotes} />}
+              ) : <OrderForm product={p} wilayas={wilayas} offerNotes={guide?.offerNotes} limited={limited} />}
             </div>
             <Trust compact />
           </div>
@@ -306,6 +313,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="text-center">
               <p className="text-3xl font-extrabold">{formatPrice(p.price)}</p>
               {off > 0 && <p className="text-sm text-white/60 line-through">{formatPrice(p.compareAtPrice!)}</p>}
+              {limited && <p className="mt-1 text-sm font-bold text-amber-300">⏳ {limited}</p>}
               <a href="#order" className="cta-pulse mt-3 inline-block rounded-2xl bg-brand px-8 py-4 text-lg font-extrabold">{isOut(p) ? "تواصل معنا" : "اطلب الآن"}</a>
             </div>
           </div>
@@ -323,7 +331,7 @@ export default async function ProductPage({ params }: Props) {
       {/* 12. شريط الشراء: ديما ظاهر من الدخول حتى الأخير (تيليفون وكمبيوتر) */}
       <BuyBar
         title={isOut(p) ? "نفذ المخزون" : "اطلب الآن"}
-        sub={isOut(p) ? "راسلنا على الواتساب" : p.freeShipping ? "🚚 توصيل مجاني · 💵 الدفع عند الاستلام" : "💵 الدفع عند الاستلام"}
+        sub={isOut(p) ? "راسلنا على الواتساب" : p.freeShipping ? "🚚 توصيل مجاني · 💵 الدفع عند الاستلام" : limited ? "⏳ الكمية جد محدودة · 💵 الدفع عند الاستلام" : "💵 الدفع عند الاستلام"}
         price={formatPrice(p.price)}
         compare={off > 0 ? formatPrice(p.compareAtPrice!) : undefined}
       />
